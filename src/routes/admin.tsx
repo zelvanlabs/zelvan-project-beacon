@@ -36,7 +36,7 @@ function AdminLayout() {
     return (
       <div className="flex min-h-screen items-center justify-center px-5">
         <div className="max-w-md">
-          <Logo size={28} />
+          <Logo size={26} />
           <h1 className="mt-6 text-3xl">You do not have access</h1>
           <p className="mt-3 text-ink-soft">
             You're signed in as {auth.session.user.email}, but this account isn't an admin. If you just confirmed your email, try signing out and back in.
@@ -71,12 +71,12 @@ function AdminLayout() {
       <div className="min-h-screen md:grid md:grid-cols-[14rem_minmax(0,1fr)]">
         <aside className="hidden bg-sidebar p-4 text-sidebar-foreground md:block">
           <div className="sticky top-4">
-            <div className="mb-8 flex items-center gap-2 px-2 text-lg"><Logo zColor="var(--chalk)" size={18} /><Wordmark /></div>
+            <div className="mb-8 flex items-center gap-2 px-2 text-lg"><Logo zColor="var(--chalk)" size={16} /><Wordmark /></div>
             {links}
           </div>
         </aside>
         <div className="flex items-center justify-between bg-sidebar px-4 py-3 text-sidebar-foreground md:hidden">
-          <div className="flex items-center gap-2"><Logo zColor="var(--chalk)" size={18} /><Wordmark /></div>
+          <div className="flex items-center gap-2"><Logo zColor="var(--chalk)" size={16} /><Wordmark /></div>
           <button type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>

@@ -75,7 +75,7 @@ export function ChatDemo() {
     >
       <header className="flex items-center justify-between gap-3 border-b border-sidebar-border px-5 py-4">
         <div className="flex min-w-0 items-center gap-3">
-          <Logo zColor="var(--chalk)" size={20} />
+          <Logo zColor="var(--chalk)" size={18} />
           <p className="truncate font-medium">Zel, demo bot</p>
         </div>
         <span className="shrink-0 rounded-[2px] border border-sidebar-border px-2 py-0.5 text-sm text-mist">

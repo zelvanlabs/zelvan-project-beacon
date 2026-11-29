@@ -105,7 +105,7 @@ export function Footer() {
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-12 md:flex-row md:items-end md:justify-between md:px-8">
         <div>
           <div className="flex items-center gap-2 text-xl">
-            <Logo size={22} />
+            <Logo size={20} />
             <Wordmark />
           </div>
           <p className="mt-3 text-ink-soft">{site.name}. {site.tagline}</p>

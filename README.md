@@ -15,11 +15,11 @@ Admin auth = Supabase Auth email + password. Signing up with the allowlisted ema
 
 # BRAND
 Name: Zelvan Labs. Wordmark: "zelvan" in bold followed by "labs" in regular weight, all lowercase, same size, tight tracking (-0.01em).
-Logo mark (use this exact SVG as a React `Logo` component with props `zColor` and `size`; default zColor is ink, the V is always amber):
+Logo mark (use this exact SVG as a React `Logo` component with props `zColor` and `size`; default zColor is ink, the diagonal is always amber; render square, width=height=size):
 ```
-<svg viewBox="0 0 110 80" fill="none"><defs><clipPath id="top"><rect x="0" y="11.5" width="110" height="60"/></clipPath></defs><path d="M14 16H38L14 64H38" stroke="{zColor}" stroke-width="9" stroke-linejoin="bevel"/><g clip-path="url(#top)"><path d="M44.75 8L74 66.5L103.25 8" stroke="#F2A33A" stroke-width="9" stroke-linejoin="bevel"/></g></svg>
+<svg viewBox="14 14 72 72" fill="none"><rect x="14" y="14" width="72" height="16" fill="{zColor}"/><rect x="14" y="70" width="72" height="16" fill="{zColor}"/><path d="M50 36H86L50 64H14Z" fill="#F2A33A"/></svg>
 ```
-Use a unique clipPath id per instance (React useId). Create `public/favicon.svg` with the same mark on a rounded ink square (rect 110x80 -> use viewBox 0 0 110 110 with the mark centred, rect rx=22 fill #0F2A2E, Z stroke #E8EDE9, V stroke #F2A33A).
+Create `public/favicon.svg` with the same mark on a rounded ink square (viewBox 0 0 100 100, rect rx=20 fill #0F2A2E, mark scaled 0.7 and centred, bars #E8EDE9, diagonal #F2A33A).
 Colour tokens (define as CSS variables and map to Tailwind; replace the default shadcn palette entirely, no purple, no default slate/zinc):
 - chalk #E8EDE9 (page background, a cool mineral off-white)
 - ink #0F2A2E (text, dark sections)

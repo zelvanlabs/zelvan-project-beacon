@@ -16,7 +16,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-mist bg-chalk/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
         <a href="#top" className="flex items-center gap-2 text-xl" aria-label="Zelvan Labs, back to top">
-          <Logo size={22} />
+          <Logo size={20} />
           <Wordmark />
         </a>
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">

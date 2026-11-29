@@ -57,7 +57,7 @@ function Login() {
   return (
     <main className="flex min-h-screen items-center justify-center px-5">
       <div className="w-full max-w-sm">
-        <div className="flex items-center gap-2 text-xl"><Logo size={22} /><Wordmark /></div>
+        <div className="flex items-center gap-2 text-xl"><Logo size={20} /><Wordmark /></div>
         <h1 className="mt-8 text-3xl">{mode === "in" ? "Sign in" : "Create the admin account"}</h1>
         {mode === "up" && (
           <p className="mt-3 text-sm text-ink-soft">
