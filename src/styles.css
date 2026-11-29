@@ -73,6 +73,16 @@
   --color-status-won: var(--status-won);
   --color-status-lost: var(--status-lost);
   --font-sans: "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif;
+  /* night theme (public site) */
+  --color-chat: var(--chat-surface);
+  --color-bubble: var(--bot-bubble);
+  --color-night-meta: var(--night-meta);
+  --color-border-hi: var(--border-hi);
+  --color-coral: var(--horizon-coral);
+  --radius-bubble: 16px;
+  --radius-card: 24px;
+  --radius-chat: 28px;
+  --shadow-chat: 0 28px 80px -28px oklch(0.1 0.03 220 / 0.6);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -123,11 +133,106 @@
   --sidebar-accent-foreground: var(--chalk);
   --sidebar-border: oklch(0.36 0.035 205);
   --sidebar-ring: var(--amber);
+  /* night theme extras */
+  --night-glow: oklch(0.354 0.057 214.7);
+  --chat-surface: oklch(0.306 0.04 219.4 / 0.75);
+  --bot-bubble: oklch(0.327 0.033 217.6);
+  --night-meta: oklch(0.627 0.036 203.4);
+  --border-hi: oklch(0.407 0.045 212.8);
+  --horizon-coral: oklch(0.586 0.149 34.9);
   /* status tints */
   --status-new: oklch(0.88 0.08 75);
   --status-progress: oklch(0.88 0.03 205);
   --status-won: oklch(0.86 0.05 160);
   --status-lost: oklch(0.88 0.01 160);
+}
+
+/*
+ * Night theme: applied only to the public home page (wrapper class), so /admin keeps the
+ * light brand theme. It re-points the semantic tokens; components use bg-card, text-foreground,
+ * border-border, text-muted-foreground and so on, and pick the new look up automatically.
+ */
+.theme-night {
+  color-scheme: dark;
+  --radius: 12px;
+  --background: oklch(0.235 0.036 220.2);
+  --foreground: oklch(0.963 0.013 179.5);
+  --card: oklch(0.279 0.035 217 / 0.7);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.306 0.04 219.4);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.784 0.15 69.1);
+  --primary-foreground: oklch(0.235 0.036 220.2);
+  --secondary: oklch(0.327 0.033 217.6);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.327 0.033 217.6);
+  --muted-foreground: oklch(0.723 0.027 196.6);
+  --accent: oklch(0.327 0.033 217.6);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.814 0.083 38.4);
+  --destructive-foreground: oklch(0.235 0.036 220.2);
+  --border: oklch(0.31 0.038 218);
+  --color-border: var(--border);
+  --input: oklch(0.407 0.045 212.8);
+  --ring: oklch(0.784 0.15 69.1);
+  --amber: oklch(0.784 0.15 69.1);
+  color: var(--foreground);
+  background-color: var(--background);
+  background-image: radial-gradient(ellipse 900px 700px at 92% -4%, var(--night-glow), transparent 70%);
+  background-repeat: no-repeat;
+}
+.theme-night :focus-visible {
+  outline-color: var(--ring);
+}
+html.night-root,
+html.night-root body {
+  background-color: oklch(0.235 0.036 220.2);
+}
+
+/* Motion for the night theme. All of it is decorative and respects reduced motion (see base layer). */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.rise-in {
+  animation: rise-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+@keyframes sun-rise {
+  from { opacity: 0; transform: translateY(14%); }
+  to { opacity: 1; transform: none; }
+}
+.sun-rise {
+  animation: sun-rise 1500ms cubic-bezier(0.2, 0.7, 0.2, 1) 200ms both;
+}
+@keyframes sun-drift {
+  to { transform: translateY(90px); }
+}
+@supports (animation-timeline: scroll()) {
+  .sun-drift {
+    animation: sun-drift linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 900px;
+  }
+}
+/* Pointer spotlight: the card sets --mx/--my on pointer move; the glow sits under the text. */
+.spot {
+  position: relative;
+  isolation: isolate;
+}
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 250ms ease;
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 0%), oklch(0.784 0.15 69.1 / 0.13), transparent 62%);
+}
+.spot:hover::before {
+  opacity: 1;
 }
 
 @layer base {

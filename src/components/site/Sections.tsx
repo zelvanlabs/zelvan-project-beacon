@@ -1,43 +1,53 @@
+import type { PointerEvent } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Logo, Wordmark } from "@/components/Logo";
 import { site } from "@/config/site";
 
 const services = [
   {
-    name: "Chatbots and AI agents",
-    desc: "Support bots, lead-qualifying bots and internal assistants that answer from your own documents. They live where your customers and team already are: your website, WhatsApp or Slack.",
+    name: "Chatbots",
+    desc: "Answer repeat questions from your own documents, day and night.",
     items: "support bots, lead qualification, document Q&A, WhatsApp and Slack bots",
   },
   {
     name: "Websites",
-    desc: "Fast, search-friendly sites for businesses that load quickly on any phone. You get a simple way to edit content yourself, without calling us for every change.",
+    desc: "Fast, clear sites that turn visitors into enquiries.",
     items: "marketing sites, landing pages, content editing, SEO setup, analytics",
   },
   {
-    name: "Web apps",
-    desc: "Software your business runs on, built around how you actually work. Dashboards, client portals, booking systems, internal tools and MVPs.",
+    name: "Apps",
+    desc: "Custom tools that take manual work off your team.",
     items: "dashboards, client portals, booking systems, internal tools, MVPs",
   },
 ];
 
+// Feeds the pointer position to the card so its soft amber spotlight can follow the cursor.
+function track(e: PointerEvent<HTMLElement>) {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+}
+
 export function Services() {
   return (
-    <section id="services" aria-labelledby="services-h" className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
-      <h2 id="services-h" className="text-4xl md:text-6xl">What we build</h2>
-      <ul className="mt-14 border-t border-ink">
-        {services.map((s) => (
-          <li key={s.name} className="grid gap-4 border-b border-mist py-10 md:grid-cols-12 md:gap-8">
-            <h3 className="text-3xl md:col-span-5 md:text-[2.6rem]">{s.name}</h3>
-            <div className="max-w-[62ch] md:col-span-6 md:col-start-7">
-              <p>{s.desc}</p>
-              <p className="mt-3 text-[0.95rem] text-ink-soft">Typical deliverables: {s.items}.</p>
-            </div>
+    <section id="services" aria-labelledby="services-h" className="mx-auto max-w-7xl px-5 pb-24 md:px-8 md:pb-32">
+      <h2 id="services-h" className="sr-only">What we build</h2>
+      <ul className="grid gap-6 md:grid-cols-3">
+        {services.map((s, i) => (
+          <li
+            key={s.name}
+            onPointerMove={track}
+            className="spot rounded-card border border-border bg-card p-8 backdrop-blur-md transition-colors hover:border-border-hi"
+          >
+            <p className="text-sm font-semibold text-amber" aria-hidden="true">{String(i + 1).padStart(2, "0")}</p>
+            <h3 className="mt-5 text-3xl">{s.name}</h3>
+            <p className="mt-3 text-muted-foreground">{s.desc}</p>
+            <p className="mt-5 text-[0.95rem] text-night-meta">Typical deliverables: {s.items}.</p>
           </li>
         ))}
       </ul>
-      <p className="mt-10 max-w-[62ch]">
+      <p className="mt-10 max-w-[62ch] text-muted-foreground">
         Something else? Automations, integrations and APIs are part of the job too.{" "}
-        <a href="#contact" className="text-verdigris underline underline-offset-4">Tell us what you need.</a>
+        <a href="#contact" className="text-amber underline underline-offset-4">Tell us what you need.</a>
       </p>
     </section>
   );
@@ -52,17 +62,17 @@ const steps: [string, string][] = [
 
 export function Process() {
   return (
-    <section id="process" aria-labelledby="process-h" className="bg-ink text-chalk">
+    <section id="process" aria-labelledby="process-h" className="border-t border-border">
       <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
         <div className="grid gap-12 md:grid-cols-12">
           <h2 id="process-h" className="text-4xl md:col-span-4 md:text-6xl">How we work</h2>
           <ol className="md:col-span-7 md:col-start-6">
             {steps.map(([t, d], i) => (
-              <li key={t} className="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-4 border-t border-sidebar-border py-8 md:grid-cols-[5rem_minmax(0,1fr)]">
+              <li key={t} className="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-4 border-t border-border py-8 md:grid-cols-[5rem_minmax(0,1fr)]">
                 <span className="text-4xl font-bold text-amber md:text-5xl" aria-hidden="true">{i + 1}</span>
                 <div>
                   <h3 className="text-2xl md:text-3xl"><span className="sr-only">Step {i + 1}: </span>{t}</h3>
-                  <p className="mt-2 max-w-[55ch] text-mist">{d}</p>
+                  <p className="mt-2 max-w-[55ch] text-muted-foreground">{d}</p>
                 </div>
               </li>
             ))}
@@ -83,17 +93,19 @@ const faqs: [string, string][] = [
 
 export function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-h" className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
-      <div className="grid gap-10 md:grid-cols-12">
-        <h2 id="faq-h" className="text-4xl md:col-span-4 md:text-6xl">Questions</h2>
-        <Accordion type="single" collapsible className="border-t border-ink md:col-span-8">
-          {faqs.map(([q, a]) => (
-            <AccordionItem key={q} value={q} className="border-mist">
-              <AccordionTrigger className="py-6 text-left text-xl font-medium hover:no-underline md:text-2xl">{q}</AccordionTrigger>
-              <AccordionContent className="max-w-[62ch] pb-6 text-[1.0625rem] leading-relaxed">{a}</AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
+    <section id="faq" aria-labelledby="faq-h" className="border-t border-border">
+      <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+        <div className="grid gap-10 md:grid-cols-12">
+          <h2 id="faq-h" className="text-4xl md:col-span-4 md:text-6xl">Questions</h2>
+          <Accordion type="single" collapsible className="border-t border-border md:col-span-8">
+            {faqs.map(([q, a]) => (
+              <AccordionItem key={q} value={q} className="border-border">
+                <AccordionTrigger className="py-6 text-left text-xl font-medium hover:no-underline md:text-2xl">{q}</AccordionTrigger>
+                <AccordionContent className="max-w-[62ch] pb-6 text-[1.0625rem] leading-relaxed text-muted-foreground">{a}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
       </div>
     </section>
   );
@@ -101,19 +113,10 @@ export function Faq() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-mist">
-      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-12 md:flex-row md:items-end md:justify-between md:px-8">
-        <div>
-          <div className="flex items-center gap-2 text-xl">
-            <Logo size={20} />
-            <Wordmark />
-          </div>
-          <p className="mt-3 text-ink-soft">{site.name}. {site.tagline}</p>
-        </div>
-        <div className="text-[0.95rem] md:text-right">
-          <a href={`mailto:${site.email}`} className="text-verdigris underline underline-offset-4">{site.email}</a>
-          <p className="mt-2 text-ink-soft">© {new Date().getFullYear()} {site.name}</p>
-        </div>
+    <footer className="border-t border-border">
+      <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-10 text-[0.95rem] text-muted-foreground md:flex-row md:items-center md:justify-between md:px-8">
+        <p>Free scope call. Fixed quote. Weekly demos.</p>
+        <p>© {new Date().getFullYear()} {site.name}</p>
       </div>
     </footer>
   );

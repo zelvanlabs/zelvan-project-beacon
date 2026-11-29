@@ -5,7 +5,7 @@ import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "@/lib/supabase";
 import { budgets, serviceLabels, services, validateLead, type LeadForm } from "@/lib/labels";
 
 const empty: LeadForm = { name: "", email: "", company: "", service: "", budget: "", message: "" };
-const field = "mt-2 block w-full rounded-[2px] border border-mist bg-card px-3 py-2.5 text-base text-ink focus-visible:outline-2 focus-visible:outline-verdigris aria-[invalid=true]:border-destructive";
+const field = "mt-2 block w-full rounded-lg border border-input bg-card px-3 py-2.5 text-base text-foreground placeholder:text-night-meta focus-visible:outline-2 focus-visible:outline-ring aria-[invalid=true]:border-destructive";
 
 export function Contact() {
   const [form, setForm] = useState<LeadForm>(empty);
@@ -62,23 +62,23 @@ export function Contact() {
   const aria = (k: keyof LeadForm) => (errors[k] ? { "aria-invalid": true, "aria-describedby": `${k}-err` } : {});
 
   return (
-    <section id="contact" aria-labelledby="contact-h" className="border-t border-mist">
+    <section id="contact" aria-labelledby="contact-h" className="border-t border-border">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-24 md:grid-cols-12 md:px-8 md:py-32">
         <div className="md:col-span-5">
           <h2 id="contact-h" className="text-4xl md:text-6xl">Tell us what you are building</h2>
-          <p className="mt-6 max-w-[45ch]">
+          <p className="mt-6 max-w-[45ch] text-muted-foreground">
             A few lines is enough. We read every message and reply within one business day, usually to set up a free scope call.
           </p>
-          <p className="mt-6">
+          <p className="mt-6 text-muted-foreground">
             Prefer email?{" "}
-            <a href={`mailto:${site.email}`} className="text-verdigris underline underline-offset-4">{site.email}</a>
+            <a href={`mailto:${site.email}`} className="text-amber underline underline-offset-4">{site.email}</a>
           </p>
         </div>
         <div className="md:col-span-6 md:col-start-7">
           {done ? (
-            <div role="status" className="border-t border-ink pt-8">
+            <div role="status" className="border-t border-border pt-8">
               <p className="text-3xl font-bold tracking-tight">Thanks, we got it. We reply within one business day.</p>
-              <button type="button" onClick={() => setDone(false)} className="mt-6 text-verdigris underline underline-offset-4">
+              <button type="button" onClick={() => setDone(false)} className="mt-6 text-amber underline underline-offset-4">
                 Send another message
               </button>
             </div>
@@ -97,7 +97,7 @@ export function Contact() {
                 </div>
               </div>
               <div>
-                <label htmlFor="company" className="font-medium">Company <span className="font-normal text-ink-soft">(optional)</span></label>
+                <label htmlFor="company" className="font-medium">Company <span className="font-normal text-night-meta">(optional)</span></label>
                 <input id="company" autoComplete="organization" value={form.company} onChange={set("company")} className={field} />
               </div>
               <div className="grid gap-6 sm:grid-cols-2">
@@ -110,7 +110,7 @@ export function Contact() {
                   {err("service")}
                 </div>
                 <div>
-                  <label htmlFor="budget" className="font-medium">Budget <span className="font-normal text-ink-soft">(optional)</span></label>
+                  <label htmlFor="budget" className="font-medium">Budget <span className="font-normal text-night-meta">(optional)</span></label>
                   <select id="budget" value={form.budget} onChange={set("budget")} className={field}>
                     <option value="">Prefer not to say</option>
                     {budgets.map((b) => <option key={b} value={b}>{b}</option>)}
@@ -127,7 +127,7 @@ export function Contact() {
                 <input id="website" name="website" tabIndex={-1} autoComplete="off" value={honey} onChange={(e) => setHoney(e.target.value)} />
               </div>
               {serverError && <p role="alert" className="border-l-2 border-destructive pl-3 text-destructive">{serverError}</p>}
-              <Button type="submit" size="lg" disabled={sending}>{sending ? "Sending..." : "Send enquiry"}</Button>
+              <Button type="submit" size="lg" disabled={sending} className="rounded-lg font-semibold">{sending ? "Sending..." : "Send enquiry"}</Button>
             </form>
           )}
         </div>

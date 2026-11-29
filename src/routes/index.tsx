@@ -1,7 +1,9 @@
+import { useEffect, type CSSProperties } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Header } from "@/components/site/Header";
 import { ChatDemo } from "@/components/site/ChatDemo";
+import { HorizonSun } from "@/components/site/HorizonSun";
 import { Services, Process, Faq, Footer } from "@/components/site/Sections";
 import { Work } from "@/components/site/Work";
 import { Contact } from "@/components/site/Contact";
@@ -16,6 +18,7 @@ export const Route = createFileRoute("/")({
     meta: [
       { title },
       { name: "description", content: site.description },
+      { name: "theme-color", content: "#06222A" },
       { property: "og:title", content: title },
       { property: "og:description", content: site.description },
       { property: "og:type", content: "website" },
@@ -41,36 +44,53 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+const rise = (i: number) => ({ "--i": i }) as CSSProperties;
+
 function Index() {
+  // Keep overscroll and short pages night-coloured too; undo when leaving the home page.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.add("night-root");
+    return () => root.classList.remove("night-root");
+  }, []);
+
   return (
-    <>
-      <a href="#main" className="sr-only z-50 bg-amber px-4 py-2 text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+    <div className="theme-night min-h-screen">
+      <a href="#main" className="sr-only z-50 rounded-lg bg-amber px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
         Skip to content
       </a>
       <Header />
       <main id="main">
-        <section id="top" aria-labelledby="hero-h" className="mx-auto grid max-w-7xl gap-14 px-5 pb-24 pt-16 md:grid-cols-12 md:px-8 md:pb-32 md:pt-24">
-          <div className="md:col-span-7">
-            <h1 id="hero-h" className="display-1 max-w-[14ch]">Chatbots that answer. Websites that load. Apps that work.</h1>
-            <p className="mt-8 max-w-[52ch] text-lg">
-              Zelvan Labs is a small tech studio. We design, build and look after the digital side of your business, from the first sketch to launch and after.
-            </p>
-            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <Button asChild size="lg"><a href="#contact">Start a project</a></Button>
-              <a href="#demo" className="text-verdigris underline underline-offset-4">Talk to our demo bot</a>
+        <div className="relative isolate overflow-x-clip">
+          <HorizonSun className="-z-10 right-[-34rem] top-[44rem] w-[56rem] md:right-[-20rem] md:top-[11rem] lg:right-[-15rem]" />
+          <section id="top" aria-labelledby="hero-h" className="mx-auto grid max-w-7xl gap-14 px-5 pb-16 pt-16 md:grid-cols-12 md:px-8 md:pb-24 md:pt-24">
+            <div className="md:col-span-7">
+              <p className="rise-in text-[1.05rem] font-semibold text-amber" style={rise(0)}>Small tech studio</p>
+              <h1 id="hero-h" className="mt-6 text-[clamp(2.8rem,6.4vw,5.4rem)] font-bold leading-none tracking-[-0.03em]">
+                <span className="rise-in block" style={rise(1)}>Chatbots that answer.</span>
+                <span className="rise-in block" style={rise(2)}>Websites that load.</span>
+                <span className="rise-in block text-amber" style={rise(3)}>Apps that work.</span>
+              </h1>
+              <p className="rise-in mt-8 max-w-[52ch] text-lg text-muted-foreground" style={rise(4)}>
+                Zelvan Labs is a small tech studio. We design, build and look after the digital side of your business, from the first sketch to launch and after.
+              </p>
+              <div className="rise-in mt-10 flex flex-wrap items-center gap-x-8 gap-y-4" style={rise(5)}>
+                <Button asChild size="lg" className="rounded-lg font-semibold"><a href="#contact">Start a project</a></Button>
+                <a href="#demo" className="text-foreground underline underline-offset-4 hover:text-amber">Talk to our demo bot</a>
+              </div>
             </div>
-          </div>
-          <div className="md:col-span-5 md:pt-4">
-            <ChatDemo />
-          </div>
-        </section>
-        <Services />
+            <div className="md:col-span-5 md:pt-10">
+              <ChatDemo />
+            </div>
+          </section>
+          <Services />
+        </div>
         <Process />
         <Work />
         <Faq />
         <Contact />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

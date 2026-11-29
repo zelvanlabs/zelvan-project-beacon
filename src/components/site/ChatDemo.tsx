@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Logo } from "@/components/Logo";
 
 type Msg = { from: "visitor" | "zel"; text: string };
 
@@ -71,24 +70,19 @@ export function ChatDemo() {
     <section
       id="demo"
       aria-label="Scripted chat demo with Zel"
-      className="flex h-[30rem] flex-col rounded-[2px] bg-ink text-chalk"
+      className="flex h-[30rem] flex-col rounded-chat border border-border bg-chat text-foreground shadow-chat backdrop-blur-md"
     >
-      <header className="flex items-center justify-between gap-3 border-b border-sidebar-border px-5 py-4">
-        <div className="flex min-w-0 items-center gap-3">
-          <Logo zColor="var(--chalk)" size={18} />
-          <p className="truncate font-medium">Zel, demo bot</p>
-        </div>
-        <span className="shrink-0 rounded-[2px] border border-sidebar-border px-2 py-0.5 text-sm text-mist">
-          Scripted demo
-        </span>
+      <header className="flex items-center justify-between gap-3 border-b border-border px-6 py-5">
+        <p className="min-w-0 truncate font-bold">Zel, demo bot</p>
+        <span className="shrink-0 text-sm text-muted-foreground">Scripted demo</span>
       </header>
-      <div ref={logRef} role="log" aria-live="polite" aria-relevant="additions" className="flex-1 space-y-3 overflow-y-auto px-5 py-5">
+      <div ref={logRef} role="log" aria-live="polite" aria-relevant="additions" className="flex-1 space-y-3 overflow-y-auto px-6 py-5">
         {msgs.map((m, i) => (
           <p
             key={i}
             className={
-              "msg-in max-w-[85%] rounded-[2px] px-4 py-2.5 text-[0.98rem] leading-snug " +
-              (m.from === "visitor" ? "ml-auto bg-amber text-ink" : "bg-sidebar-accent text-chalk")
+              "msg-in max-w-[85%] rounded-bubble px-4 py-2.5 text-[0.98rem] leading-snug " +
+              (m.from === "visitor" ? "ml-auto bg-amber text-primary-foreground" : "border border-border bg-bubble/60 text-foreground")
             }
           >
             <span className="sr-only">{m.from === "visitor" ? "Visitor: " : "Zel: "}</span>
@@ -96,14 +90,14 @@ export function ChatDemo() {
           </p>
         ))}
         {typing && (
-          <div className="flex w-fit gap-1 rounded-[2px] bg-sidebar-accent px-4 py-3" aria-label="Zel is typing">
+          <div className="flex w-fit gap-1 rounded-bubble border border-border bg-bubble/60 px-4 py-3" aria-label="Zel is typing">
             {[0, 1, 2].map((d) => (
-              <span key={d} className="typing-dot block size-1.5 rounded-full bg-chalk" style={{ animationDelay: `${d * 150}ms` }} />
+              <span key={d} className="typing-dot block size-1.5 rounded-full bg-foreground" style={{ animationDelay: `${d * 150}ms` }} />
             ))}
           </div>
         )}
       </div>
-      <div className="min-h-[4.5rem] border-t border-sidebar-border px-5 py-3">
+      <div className="min-h-[4.5rem] border-t border-border px-6 py-4">
         {ready && (
           <ul className="flex flex-wrap gap-2" aria-label="Ask Zel">
             {chips.filter((c) => !used.includes(c.q) || c.scroll).map((c) => (
@@ -111,7 +105,7 @@ export function ChatDemo() {
                 <button
                   type="button"
                   onClick={() => ask(c)}
-                  className="rounded-[2px] border border-mist/50 px-3 py-1.5 text-sm text-chalk transition-colors hover:border-amber hover:text-amber focus-visible:outline-amber"
+                  className="rounded-lg border border-border-hi px-3 py-1.5 text-sm text-foreground transition-colors hover:border-amber hover:text-amber focus-visible:outline-amber"
                 >
                   {c.q}
                 </button>
