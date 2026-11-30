@@ -16,7 +16,7 @@ function track(e: PointerEvent<HTMLElement>) {
   e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
 }
 
-const card = "spot reveal flex flex-col rounded-card border border-border bg-card p-7 backdrop-blur-md transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-border-hi";
+const card = "spot reveal flex flex-col rounded-card border border-border bg-card p-7 backdrop-blur-md transition-[border-color,translate] duration-300 hover:-translate-y-1 hover:border-border-hi";
 
 export function Work() {
   const { data: projects } = useSuspenseQuery(publishedProjectsQuery);

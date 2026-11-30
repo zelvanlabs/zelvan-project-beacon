@@ -1,73 +1,86 @@
-import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useState } from "react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { Logo, Wordmark } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 
+export const serviceLinks = [
+  { to: "/chatbots", label: "Chatbots", note: "Answer questions, book, qualify leads" },
+  { to: "/websites", label: "Websites", note: "Fast sites that turn visitors into enquiries" },
+  { to: "/apps", label: "Apps", note: "Custom tools that remove manual work" },
+] as const;
+
 const links = [
-  { href: "#services", label: "Services" },
-  { href: "#process", label: "How we work" },
-  { href: "#work", label: "Work" },
-  { href: "#faq", label: "FAQ" },
-];
-
-const sectionIds = ["top", "services", "process", "work", "faq", "contact"];
-
-// Tracks which section is in the middle of the viewport so the nav can underline it.
-function useActiveSection() {
-  const [active, setActive] = useState("top");
-  useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
-    const els = sectionIds.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => el !== null);
-    if (els.length === 0) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
-  return active;
-}
+  { to: "/ai-receptionist", label: "AI receptionist" },
+  { to: "/work", label: "Work" },
+  { to: "/blog", label: "Blog" },
+  { to: "/about", label: "About" },
+] as const;
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const active = useActiveSection();
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  const is = (to: string) => path === to || path.startsWith(to + "/");
+  const servicesOn = serviceLinks.some((l) => is(l.to));
+  const base = "relative py-1 text-[0.95rem] transition-colors ";
+  const underline = (on: boolean) => (
+    <span
+      aria-hidden="true"
+      className={
+        "absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-amber transition-transform duration-300 " +
+        (on ? "scale-x-100" : "scale-x-0")
+      }
+    />
+  );
+
   return (
     <header className="sticky top-0 z-40 bg-background/40 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="flex h-20 items-center justify-between gap-4 border-b border-border">
-          <a href="#top" className="flex items-center gap-3 text-2xl" aria-label="Zelvan Labs, back to top">
+          <Link to="/" className="flex items-center gap-3 text-2xl" aria-label="Zelvan Labs, home">
             <Logo size={32} zColor="var(--chalk)" />
             <Wordmark />
-          </a>
+          </Link>
           <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+            <div className="group relative">
+              <button
+                type="button"
+                aria-haspopup="true"
+                className={base + "flex items-center gap-1 " + (servicesOn ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
+              >
+                Services
+                <ChevronDown className="size-4 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden="true" />
+                {underline(servicesOn)}
+              </button>
+              <div className="invisible absolute left-1/2 top-full z-50 w-80 -translate-x-1/2 translate-y-1 pt-3 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                <ul className="rounded-card border border-border-hi bg-popover/95 p-2 shadow-chat backdrop-blur-md">
+                  {serviceLinks.map((l) => (
+                    <li key={l.to}>
+                      <Link to={l.to} className="block rounded-lg px-4 py-3 transition-colors hover:bg-muted focus-visible:bg-muted">
+                        <span className="block font-semibold text-foreground">{l.label}</span>
+                        <span className="block text-sm text-muted-foreground">{l.note}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
             {links.map((l) => {
-              const on = active === l.href.slice(1);
+              const on = is(l.to);
               return (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  aria-current={on ? "location" : undefined}
-                  className={
-                    "relative py-1 text-[0.95rem] transition-colors " +
-                    (on ? "text-foreground" : "text-muted-foreground hover:text-foreground")
-                  }
+                <Link
+                  key={l.to}
+                  to={l.to}
+                  aria-current={on ? "page" : undefined}
+                  className={base + (on ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
                 >
                   {l.label}
-                  <span
-                    aria-hidden="true"
-                    className={
-                      "absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-amber transition-transform duration-300 " +
-                      (on ? "scale-x-100" : "scale-x-0")
-                    }
-                  />
-                </a>
+                  {underline(on)}
+                </Link>
               );
             })}
             <Button asChild className="h-10 rounded-lg px-5 text-[0.95rem] font-semibold">
-              <a href="#contact">Start a project</a>
+              <Link to="/contact">Start a project</Link>
             </Button>
           </nav>
           <button
@@ -83,18 +96,18 @@ export function Header() {
         </div>
       </div>
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-b border-border bg-background/95 px-5 pb-6 backdrop-blur-md md:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="max-h-[calc(100vh-5rem)] overflow-y-auto border-b border-border bg-background/95 px-5 pb-6 backdrop-blur-md md:hidden">
           <ul>
-            {links.map((l) => (
-              <li key={l.href} className="border-b border-border">
-                <a href={l.href} onClick={() => setOpen(false)} className="block py-4 text-2xl font-bold tracking-tight">
+            {[...serviceLinks, ...links].map((l) => (
+              <li key={l.to} className="border-b border-border">
+                <Link to={l.to} onClick={() => setOpen(false)} className="block py-4 text-2xl font-bold tracking-tight">
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
           <Button asChild size="lg" className="mt-6 w-full rounded-lg font-semibold">
-            <a href="#contact" onClick={() => setOpen(false)}>Start a project</a>
+            <Link to="/contact" onClick={() => setOpen(false)}>Start a project</Link>
           </Button>
         </nav>
       )}

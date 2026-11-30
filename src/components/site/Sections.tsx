@@ -1,20 +1,25 @@
 import type { CSSProperties, PointerEvent } from "react";
+import { Link } from "@tanstack/react-router";
+import { Logo, Wordmark } from "@/components/Logo";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { site } from "@/config/site";
 
 const services = [
   {
     name: "Chatbots",
+    to: "/chatbots",
     desc: "Answer repeat questions from your own documents, day and night.",
     items: "support bots, lead qualification, document Q&A, WhatsApp and Slack bots",
   },
   {
     name: "Websites",
+    to: "/websites",
     desc: "Fast, clear sites that turn visitors into enquiries.",
     items: "marketing sites, landing pages, content editing, SEO setup, analytics",
   },
   {
     name: "Apps",
+    to: "/apps",
     desc: "Custom tools that take manual work off your team.",
     items: "dashboards, client portals, booking systems, internal tools, MVPs",
   },
@@ -36,7 +41,7 @@ export function SectionHead({ n, label, id, title, className = "" }: { n: string
 }
 
 // Feeds the pointer position to the card so its soft amber spotlight can follow the cursor.
-function track(e: PointerEvent<HTMLElement>) {
+export function track(e: PointerEvent<HTMLElement>) {
   const r = e.currentTarget.getBoundingClientRect();
   e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
   e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
@@ -51,13 +56,17 @@ export function Services() {
           <li
             key={s.name}
             onPointerMove={track}
-            className="spot reveal rounded-card border border-border bg-card p-8 backdrop-blur-md transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-border-hi"
+            className="spot reveal rounded-card border border-border bg-card p-8 backdrop-blur-md transition-[border-color,translate] duration-300 hover:-translate-y-1 hover:border-border-hi"
             style={stagger(i)}
           >
             <p className="text-sm font-semibold text-amber" aria-hidden="true">{String(i + 1).padStart(2, "0")}</p>
             <h3 className="mt-5 text-3xl">{s.name}</h3>
             <p className="mt-3 text-muted-foreground">{s.desc}</p>
             <p className="mt-5 text-[0.95rem] text-night-meta">Typical deliverables: {s.items}.</p>
+            <Link to={s.to} className="group mt-6 inline-flex items-center gap-2 text-amber hover:underline underline-offset-4">
+              Learn more<span className="sr-only"> about {s.name.toLowerCase()}</span>
+              <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">&rarr;</span>
+            </Link>
           </li>
         ))}
       </ul>
@@ -91,7 +100,7 @@ export function Process() {
                 <span aria-hidden="true" className="absolute left-0 top-6 grid size-11 place-items-center rounded-full border border-border-hi bg-background font-bold text-amber shadow-[0_0_0_6px_var(--background)]">
                   {i + 1}
                 </span>
-                <div onPointerMove={track} className="spot rounded-card border border-border bg-card p-6 backdrop-blur-md transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-border-hi md:p-7">
+                <div onPointerMove={track} className="spot rounded-card border border-border bg-card p-6 backdrop-blur-md transition-[border-color,translate] duration-300 hover:-translate-y-0.5 hover:border-border-hi md:p-7">
                   <h3 className="text-2xl md:text-3xl"><span className="sr-only">Step {i + 1}: </span>{t}</h3>
                   <p className="mt-2 max-w-[55ch] text-muted-foreground">{d}</p>
                 </div>
@@ -138,18 +147,50 @@ export function Faq() {
 }
 
 export function Footer() {
+  const col = "space-y-3";
+  const a = "text-muted-foreground transition-colors hover:text-amber";
   return (
     <footer className="hairline relative overflow-hidden">
       <div className="glow-pool pointer-events-none absolute -bottom-40 left-1/2 h-72 w-[48rem] -translate-x-1/2 opacity-60" aria-hidden="true" />
-      <div className="relative mx-auto flex max-w-7xl flex-col gap-3 px-5 py-12 text-[0.95rem] text-muted-foreground md:flex-row md:items-center md:justify-between md:px-8">
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span>Free scope call.</span>
-          <span aria-hidden="true" className="size-1 rounded-full bg-amber" />
-          <span>Fixed quote.</span>
-          <span aria-hidden="true" className="size-1 rounded-full bg-amber" />
-          <span>Weekly demos.</span>
-        </p>
-        <p>© {new Date().getFullYear()} {site.name}</p>
+      <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-16 md:px-8">
+        <div className="grid gap-12 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <Link to="/" className="flex items-center gap-3 text-2xl" aria-label="Zelvan Labs, home">
+              <Logo size={32} zColor="var(--chalk)" />
+              <Wordmark />
+            </Link>
+            <p className="mt-5 max-w-[34ch] text-muted-foreground">A small tech studio building chatbots, websites and web apps. Based in Karachi, working worldwide.</p>
+            <a href={`mailto:${site.email}`} className="mt-5 inline-block text-amber underline underline-offset-4">{site.email}</a>
+          </div>
+          <nav aria-label="Services" className="md:col-span-3 md:col-start-7">
+            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-night-meta">Services</p>
+            <ul className={col + " mt-5"}>
+              <li><Link to="/chatbots" className={a}>Chatbots</Link></li>
+              <li><Link to="/websites" className={a}>Websites</Link></li>
+              <li><Link to="/apps" className={a}>Web apps</Link></li>
+              <li><Link to="/ai-receptionist" className={a}>AI receptionist</Link></li>
+            </ul>
+          </nav>
+          <nav aria-label="Company" className="md:col-span-3">
+            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-night-meta">Company</p>
+            <ul className={col + " mt-5"}>
+              <li><Link to="/about" className={a}>About</Link></li>
+              <li><Link to="/work" className={a}>Work</Link></li>
+              <li><Link to="/blog" className={a}>Blog</Link></li>
+              <li><Link to="/contact" className={a}>Contact</Link></li>
+            </ul>
+          </nav>
+        </div>
+        <div className="mt-14 flex flex-col gap-3 border-t border-border pt-8 text-[0.95rem] text-muted-foreground md:flex-row md:items-center md:justify-between">
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>Free scope call.</span>
+            <span aria-hidden="true" className="size-1 rounded-full bg-amber" />
+            <span>Fixed quote.</span>
+            <span aria-hidden="true" className="size-1 rounded-full bg-amber" />
+            <span>Weekly demos.</span>
+          </p>
+          <p>&copy; {new Date().getFullYear()} {site.name}</p>
+        </div>
       </div>
     </footer>
   );
