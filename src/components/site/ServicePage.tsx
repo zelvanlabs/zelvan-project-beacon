@@ -1,11 +1,19 @@
 import { Link } from "@tanstack/react-router";
 import type { Service } from "@/content/services";
-import { services } from "@/content/services";
+import { useContent } from "@/lib/content";
 import { PageShell } from "@/components/site/PageShell";
 import { Band, CardGrid, CtaBand, FaqList, MoreLink, PageHero, StartButton, Timeline } from "@/components/site/Blocks";
 
-export function ServicePage({ s }: { s: Service }) {
-  const others = Object.values(services).filter((o) => o.slug !== s.slug);
+const slugs = ["chatbots", "websites", "apps"] as const;
+
+export function ServicePage({ slug }: { slug: Service["slug"] }) {
+  const all = {
+    chatbots: useContent("page.chatbots"),
+    websites: useContent("page.websites"),
+    apps: useContent("page.apps"),
+  };
+  const s = all[slug];
+  const others = slugs.filter((x) => x !== slug).map((x) => all[x]);
   return (
     <PageShell>
       <PageHero eyebrow={s.eyebrow} title={s.title} intro={s.intro}>

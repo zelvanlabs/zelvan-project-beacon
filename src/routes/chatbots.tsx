@@ -1,11 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/site/ServicePage";
-import { services } from "@/content/services";
+import { loadContent } from "@/lib/content";
 import { pageHead } from "@/lib/seo";
 
-const s = services.chatbots;
-
 export const Route = createFileRoute("/chatbots")({
-  head: () => pageHead(s.metaTitle, s.description),
-  component: () => <ServicePage s={s} />,
+  loader: ({ context }) => loadContent(context.queryClient, "page.chatbots"),
+  head: ({ loaderData }) => pageHead(loaderData?.metaTitle ?? "Chatbots", loaderData?.description ?? ""),
+  component: () => <ServicePage slug="chatbots" />,
 });

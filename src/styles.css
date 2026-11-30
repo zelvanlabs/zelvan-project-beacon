@@ -296,6 +296,26 @@ html.night-root body {
   .reveal, .draw-x, .timeline-fill, .grid-fade, .pulse-dot { animation: none !important; }
 }
 
+/* Start flow: a quiet full-screen moment before the choice. */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.08; transform: scale(0.7); }
+  50% { opacity: 0.85; transform: scale(1); }
+}
+@keyframes calm-fade {
+  from { opacity: 0; transform: translateY(10px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes calm-bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.twinkle { animation: twinkle 4.5s ease-in-out infinite; }
+.calm-fade { animation: calm-fade 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.calm-bar { transform-origin: left; animation: calm-bar 2600ms linear both; }
+@media (prefers-reduced-motion: reduce) {
+  .twinkle, .calm-fade, .calm-bar { animation: none !important; }
+}
+
 @layer base {
   * {
     border-color: var(--color-border);

@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { format } from "date-fns";
 import { toast } from "sonner";
-import { supabase, type Lead, type LeadStatus, type Service } from "@/lib/supabase";
+import { supabase, type Lead, type LeadStatus, type Plan, type Service } from "@/lib/supabase";
 import { filterLeads, type LeadFilters } from "@/lib/admin-helpers";
 import { leadsQuery } from "@/lib/admin-queries";
 import { leadsToCsv, serviceLabels, services, statusLabels, statuses } from "@/lib/labels";
@@ -173,10 +173,15 @@ function LeadDetail({ lead, onDeleted }: { lead: Lead; onDeleted: () => void }) 
         {field("Company", lead.company ?? "—")}
         {field("Service", serviceLabels[lead.service])}
         {field("Budget", lead.budget ?? "—")}
+        {field("Source", lead.source === "brainstorm" ? "Brainstormer chat" : "Contact form")}
+        {lead.phone && field("Phone", lead.phone)}
+        {lead.preferred_times && field("Preferred times", lead.preferred_times)}
         {field("Received", format(new Date(lead.created_at), "d MMM yyyy, HH:mm"))}
       </dl>
       <h3 className="mt-5 text-sm font-medium">Message</h3>
       <p className="mt-1 whitespace-pre-wrap text-sm">{lead.message}</p>
+      {lead.plan && <PlanView plan={lead.plan} />}
+      {lead.session_id && <Transcript sessionId={lead.session_id} />}
 
       <div className="mt-6">
         <Label htmlFor="lead-status">Status</Label>
@@ -210,5 +215,58 @@ function LeadDetail({ lead, onDeleted }: { lead: Lead; onDeleted: () => void }) 
         </AlertDialog>
       </div>
     </div>
+  );
+}
+
+function PlanView({ plan }: { plan: Plan }) {
+  const list = (title: string, items?: string[]) =>
+    items && items.length > 0 ? (
+      <div className="mt-3">
+        <h4 className="text-xs font-semibold uppercase tracking-wide text-ink-soft">{title}</h4>
+        <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm">{items.map((i) => <li key={i}>{i}</li>)}</ul>
+      </div>
+    ) : null;
+  return (
+    <section className="mt-5 rounded-[2px] border border-mist p-3" aria-label="Project plan from the brainstormer">
+      <h3 className="text-sm font-medium">Plan from the brainstormer{plan.title ? `: ${plan.title}` : ""}</h3>
+      {plan.summary && <p className="mt-1 text-sm">{plan.summary}</p>}
+      {list("Goals", plan.goals)}
+      {plan.features && plan.features.length > 0 && list("Features", plan.features.map((f) => `${f.name}${f.priority ? ` (${f.priority})` : ""}${f.note ? `: ${f.note}` : ""}`))}
+      {plan.phases?.map((ph) => <div key={ph.name}>{list(`Phase: ${ph.name}`, ph.items)}</div>)}
+      {list("Integrations", plan.integrations)}
+      {list("Risks", plan.risks)}
+      {list("Open questions", plan.questions)}
+    </section>
+  );
+}
+
+function Transcript({ sessionId }: { sessionId: string }) {
+  const q = useQuery({
+    queryKey: ["brainstorm", sessionId],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("brainstorm_messages")
+        .select("id,role,content,attachments,created_at")
+        .eq("session_id", sessionId)
+        .order("created_at", { ascending: true });
+      if (error) throw new Error(error.message);
+      return data as { id: string; role: "user" | "assistant"; content: string; attachments: { name: string }[] }[];
+    },
+  });
+  return (
+    <details className="mt-4 rounded-[2px] border border-mist p-3">
+      <summary className="cursor-pointer text-sm font-medium">Chat transcript {q.data ? `(${q.data.length} messages)` : ""}</summary>
+      {q.isPending ? <p className="mt-2 text-sm">Loading...</p> : q.isError ? <p className="mt-2 text-sm">Couldn't load the chat.</p> : (
+        <ul className="mt-3 space-y-3">
+          {q.data.map((m) => (
+            <li key={m.id} className="text-sm">
+              <span className="font-medium">{m.role === "user" ? "Visitor" : "Zel"}: </span>
+              <span className="whitespace-pre-wrap">{m.content}</span>
+              {m.attachments?.length > 0 && <span className="block text-ink-soft">Files: {m.attachments.map((a) => a.name).join(", ")}</span>}
+            </li>
+          ))}
+        </ul>
+      )}
+    </details>
   );
 }

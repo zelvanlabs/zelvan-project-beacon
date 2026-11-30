@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { LayoutDashboard, Inbox, FolderKanban, Settings, LogOut, Menu, X } from "lucide-react";
+import { LayoutDashboard, Inbox, FolderKanban, Settings, LogOut, Menu, X, FileText, SlidersHorizontal } from "lucide-react";
 import { useAdminAuth } from "@/hooks/use-admin-auth";
 import { AdminSessionContext } from "@/components/admin/AdminContext";
 import { Logo, Wordmark } from "@/components/Logo";
@@ -16,7 +16,9 @@ export const Route = createFileRoute("/admin")({
 const nav = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { to: "/admin/leads", label: "Leads", icon: Inbox, exact: false },
+  { to: "/admin/posts", label: "Blog posts", icon: FileText, exact: false },
   { to: "/admin/projects", label: "Projects", icon: FolderKanban, exact: false },
+  { to: "/admin/content", label: "Site content", icon: SlidersHorizontal, exact: false },
   { to: "/admin/settings", label: "Settings", icon: Settings, exact: false },
 ] as const;
 

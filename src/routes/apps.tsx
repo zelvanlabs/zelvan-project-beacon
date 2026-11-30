@@ -1,11 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/site/ServicePage";
-import { services } from "@/content/services";
+import { loadContent } from "@/lib/content";
 import { pageHead } from "@/lib/seo";
 
-const s = services.apps;
-
 export const Route = createFileRoute("/apps")({
-  head: () => pageHead(s.metaTitle, s.description),
-  component: () => <ServicePage s={s} />,
+  loader: ({ context }) => loadContent(context.queryClient, "page.apps"),
+  head: ({ loaderData }) => pageHead(loaderData?.metaTitle ?? "Apps", loaderData?.description ?? ""),
+  component: () => <ServicePage slug="apps" />,
 });

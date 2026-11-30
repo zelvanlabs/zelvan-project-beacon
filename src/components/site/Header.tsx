@@ -80,7 +80,7 @@ export function Header() {
               );
             })}
             <Button asChild className="h-10 rounded-lg px-5 text-[0.95rem] font-semibold">
-              <Link to="/contact">Start a project</Link>
+              <Link to="/start">Start a project</Link>
             </Button>
           </nav>
           <button
@@ -107,7 +107,7 @@ export function Header() {
             ))}
           </ul>
           <Button asChild size="lg" className="mt-6 w-full rounded-lg font-semibold">
-            <Link to="/contact" onClick={() => setOpen(false)}>Start a project</Link>
+            <Link to="/start" onClick={() => setOpen(false)}>Start a project</Link>
           </Button>
         </nav>
       )}

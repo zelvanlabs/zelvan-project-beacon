@@ -24,6 +24,41 @@ export interface Lead {
   message: string;
   status: LeadStatus;
   notes: string | null;
+  source: "form" | "brainstorm";
+  phone: string | null;
+  preferred_times: string | null;
+  plan: Plan | null;
+  session_id: string | null;
+}
+
+export interface Plan {
+  title?: string;
+  summary?: string;
+  service?: Service;
+  goals?: string[];
+  audience?: string;
+  features?: { name: string; note?: string; priority?: "core" | "next" | "later" }[];
+  phases?: { name: string; items: string[] }[];
+  integrations?: string[];
+  risks?: string[];
+  questions?: string[];
+}
+
+export interface Post {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  body: string;
+  cover_url: string | null;
+  cover_alt: string;
+  tags: string[];
+  author: string;
+  status: "draft" | "published";
+  published_at: string | null;
+  featured: boolean;
 }
 
 export interface Project {
@@ -40,4 +75,7 @@ export interface Project {
   is_demo: boolean;
   published: boolean;
   sort_order: number;
+  status: "ongoing" | "completed" | "paused";
+  progress: number | null;
+  details: string;
 }

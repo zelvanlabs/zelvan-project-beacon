@@ -25,7 +25,7 @@ export function PageHero({ eyebrow, title, intro, children }: { eyebrow: string;
 export function StartButton({ label = "Start a project" }: { label?: string }) {
   return (
     <Button asChild size="lg" className="rounded-lg font-semibold">
-      <Link to="/contact">{label}</Link>
+      <Link to="/start">{label}</Link>
     </Button>
   );
 }

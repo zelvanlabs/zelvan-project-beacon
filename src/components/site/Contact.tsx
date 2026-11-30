@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
-import { site } from "@/config/site";
+import { useContent } from "@/lib/content";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "@/lib/supabase";
 import { SectionHead } from "@/components/site/Sections";
 import { budgets, serviceLabels, services, validateLead, type LeadForm } from "@/lib/labels";
@@ -9,6 +9,7 @@ const empty: LeadForm = { name: "", email: "", company: "", service: "", budget:
 const field = "mt-2 block w-full rounded-lg border border-input bg-card px-3 py-2.5 text-base text-foreground placeholder:text-night-meta focus-visible:outline-2 focus-visible:outline-ring aria-[invalid=true]:border-destructive";
 
 export function Contact() {
+  const c = useContent("site.contact");
   const [form, setForm] = useState<LeadForm>(empty);
   const [honey, setHoney] = useState("");
   const [errors, setErrors] = useState<Partial<Record<keyof LeadForm, string>>>({});
@@ -67,12 +68,12 @@ export function Contact() {
       <div className="glow-pool pointer-events-none absolute -right-40 bottom-0 -z-10 h-[36rem] w-[36rem] opacity-60" aria-hidden="true" />
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-24 md:grid-cols-12 md:px-8 md:py-32">
         <div className="md:col-span-5">
-          <SectionHead n="05" label="Contact" id="contact-h" title="Tell us what you are building" />
+          <SectionHead n="05" label="Contact" id="contact-h" title={c.title} />
           <p className="reveal mt-6 max-w-[45ch] text-muted-foreground">
-            A few lines is enough. We read every message and reply within one business day, usually to set up a free scope call.
+            {c.text}
           </p>
           <ul className="reveal mt-8 space-y-3 text-foreground">
-            {["Reply within one business day", "Free 30-minute scope call", "Fixed written quote before any work"].map((t) => (
+            {c.bullets.map((t) => (
               <li key={t} className="flex items-center gap-3">
                 <span aria-hidden="true" className="grid size-5 place-items-center rounded-full bg-amber/15 text-xs text-amber">&#10003;</span>
                 {t}
@@ -81,7 +82,7 @@ export function Contact() {
           </ul>
           <p className="reveal mt-8 text-muted-foreground">
             Prefer email?{" "}
-            <a href={`mailto:${site.email}`} className="text-amber underline underline-offset-4">{site.email}</a>
+            <a href={`mailto:${c.email}`} className="text-amber underline underline-offset-4">{c.email}</a>
           </p>
         </div>
         <div className="reveal rounded-chat border border-border bg-card p-6 shadow-chat backdrop-blur-md md:col-span-6 md:col-start-7 md:p-9">
