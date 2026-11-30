@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { site } from "@/config/site";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "@/lib/supabase";
+import { SectionHead } from "@/components/site/Sections";
 import { budgets, serviceLabels, services, validateLead, type LeadForm } from "@/lib/labels";
 
 const empty: LeadForm = { name: "", email: "", company: "", service: "", budget: "", message: "" };
@@ -62,21 +63,30 @@ export function Contact() {
   const aria = (k: keyof LeadForm) => (errors[k] ? { "aria-invalid": true, "aria-describedby": `${k}-err` } : {});
 
   return (
-    <section id="contact" aria-labelledby="contact-h" className="border-t border-border">
+    <section id="contact" aria-labelledby="contact-h" className="hairline relative isolate overflow-hidden">
+      <div className="glow-pool pointer-events-none absolute -right-40 bottom-0 -z-10 h-[36rem] w-[36rem] opacity-60" aria-hidden="true" />
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-24 md:grid-cols-12 md:px-8 md:py-32">
         <div className="md:col-span-5">
-          <h2 id="contact-h" className="text-4xl md:text-6xl">Tell us what you are building</h2>
-          <p className="mt-6 max-w-[45ch] text-muted-foreground">
+          <SectionHead n="05" label="Contact" id="contact-h" title="Tell us what you are building" />
+          <p className="reveal mt-6 max-w-[45ch] text-muted-foreground">
             A few lines is enough. We read every message and reply within one business day, usually to set up a free scope call.
           </p>
-          <p className="mt-6 text-muted-foreground">
+          <ul className="reveal mt-8 space-y-3 text-foreground">
+            {["Reply within one business day", "Free 30-minute scope call", "Fixed written quote before any work"].map((t) => (
+              <li key={t} className="flex items-center gap-3">
+                <span aria-hidden="true" className="grid size-5 place-items-center rounded-full bg-amber/15 text-xs text-amber">&#10003;</span>
+                {t}
+              </li>
+            ))}
+          </ul>
+          <p className="reveal mt-8 text-muted-foreground">
             Prefer email?{" "}
             <a href={`mailto:${site.email}`} className="text-amber underline underline-offset-4">{site.email}</a>
           </p>
         </div>
-        <div className="md:col-span-6 md:col-start-7">
+        <div className="reveal rounded-chat border border-border bg-card p-6 shadow-chat backdrop-blur-md md:col-span-6 md:col-start-7 md:p-9">
           {done ? (
-            <div role="status" className="border-t border-border pt-8">
+            <div role="status" className="py-6">
               <p className="text-3xl font-bold tracking-tight">Thanks, we got it. We reply within one business day.</p>
               <button type="button" onClick={() => setDone(false)} className="mt-6 text-amber underline underline-offset-4">
                 Send another message

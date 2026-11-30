@@ -1,4 +1,4 @@
-import type { PointerEvent } from "react";
+import type { CSSProperties, PointerEvent } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { site } from "@/config/site";
 
@@ -20,6 +20,21 @@ const services = [
   },
 ];
 
+export const stagger = (i: number) => ({ animationDelay: `${i * 70}ms` }) as CSSProperties;
+
+export function SectionHead({ n, label, id, title, className = "" }: { n: string; label: string; id: string; title: string; className?: string }) {
+  return (
+    <div className={className}>
+      <p className="reveal flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.16em] text-amber" aria-hidden="true">
+        <span>{n}</span>
+        <span className="draw-x h-px w-12 bg-amber/60" />
+        <span>{label}</span>
+      </p>
+      <h2 id={id} className="reveal mt-5 text-4xl md:text-6xl">{title}</h2>
+    </div>
+  );
+}
+
 // Feeds the pointer position to the card so its soft amber spotlight can follow the cursor.
 function track(e: PointerEvent<HTMLElement>) {
   const r = e.currentTarget.getBoundingClientRect();
@@ -36,7 +51,8 @@ export function Services() {
           <li
             key={s.name}
             onPointerMove={track}
-            className="spot rounded-card border border-border bg-card p-8 backdrop-blur-md transition-colors hover:border-border-hi"
+            className="spot reveal rounded-card border border-border bg-card p-8 backdrop-blur-md transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-border-hi"
+            style={stagger(i)}
           >
             <p className="text-sm font-semibold text-amber" aria-hidden="true">{String(i + 1).padStart(2, "0")}</p>
             <h3 className="mt-5 text-3xl">{s.name}</h3>
@@ -62,15 +78,20 @@ const steps: [string, string][] = [
 
 export function Process() {
   return (
-    <section id="process" aria-labelledby="process-h" className="border-t border-border">
+    <section id="process" aria-labelledby="process-h" className="hairline relative isolate overflow-hidden">
+      <div className="grid-fade pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
       <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
-        <div className="grid gap-12 md:grid-cols-12">
-          <h2 id="process-h" className="text-4xl md:col-span-4 md:text-6xl">How we work</h2>
-          <ol className="md:col-span-7 md:col-start-6">
+        <div className="grid gap-14 md:grid-cols-12">
+          <SectionHead n="02" label="Process" id="process-h" title="How we work" className="md:sticky md:top-28 md:col-span-4 md:self-start" />
+          <ol className="relative md:col-span-7 md:col-start-6">
+            <span aria-hidden="true" className="absolute bottom-6 left-[1.375rem] top-6 w-px bg-border" />
+            <span aria-hidden="true" className="timeline-fill absolute bottom-6 left-[1.375rem] top-6 w-px bg-gradient-to-b from-amber to-coral" />
             {steps.map(([t, d], i) => (
-              <li key={t} className="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-4 border-t border-border py-8 md:grid-cols-[5rem_minmax(0,1fr)]">
-                <span className="text-4xl font-bold text-amber md:text-5xl" aria-hidden="true">{i + 1}</span>
-                <div>
+              <li key={t} className="reveal relative pb-6 pl-16 last:pb-0" style={stagger(i)}>
+                <span aria-hidden="true" className="absolute left-0 top-6 grid size-11 place-items-center rounded-full border border-border-hi bg-background font-bold text-amber shadow-[0_0_0_6px_var(--background)]">
+                  {i + 1}
+                </span>
+                <div onPointerMove={track} className="spot rounded-card border border-border bg-card p-6 backdrop-blur-md transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-border-hi md:p-7">
                   <h3 className="text-2xl md:text-3xl"><span className="sr-only">Step {i + 1}: </span>{t}</h3>
                   <p className="mt-2 max-w-[55ch] text-muted-foreground">{d}</p>
                 </div>
@@ -93,15 +114,20 @@ const faqs: [string, string][] = [
 
 export function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-h" className="border-t border-border">
+    <section id="faq" aria-labelledby="faq-h" className="hairline">
       <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
-        <div className="grid gap-10 md:grid-cols-12">
-          <h2 id="faq-h" className="text-4xl md:col-span-4 md:text-6xl">Questions</h2>
-          <Accordion type="single" collapsible className="border-t border-border md:col-span-8">
-            {faqs.map(([q, a]) => (
-              <AccordionItem key={q} value={q} className="border-border">
-                <AccordionTrigger className="py-6 text-left text-xl font-medium hover:no-underline md:text-2xl">{q}</AccordionTrigger>
-                <AccordionContent className="max-w-[62ch] pb-6 text-[1.0625rem] leading-relaxed text-muted-foreground">{a}</AccordionContent>
+        <div className="grid gap-12 md:grid-cols-12">
+          <SectionHead n="04" label="FAQ" id="faq-h" title="Questions" className="md:col-span-4" />
+          <Accordion type="single" collapsible className="space-y-3 md:col-span-8">
+            {faqs.map(([q, a], i) => (
+              <AccordionItem
+                key={q}
+                value={q}
+                style={stagger(i)}
+                className="reveal rounded-card border border-border bg-card px-6 backdrop-blur-md transition-colors duration-300 hover:border-border-hi data-[state=open]:border-amber/50 data-[state=open]:bg-card"
+              >
+                <AccordionTrigger className="py-5 text-left text-lg font-medium hover:no-underline md:text-xl [&>svg]:size-5 [&>svg]:text-amber">{q}</AccordionTrigger>
+                <AccordionContent className="max-w-[62ch] pb-5 text-[1.0625rem] leading-relaxed text-muted-foreground">{a}</AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
@@ -113,9 +139,16 @@ export function Faq() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-10 text-[0.95rem] text-muted-foreground md:flex-row md:items-center md:justify-between md:px-8">
-        <p>Free scope call. Fixed quote. Weekly demos.</p>
+    <footer className="hairline relative overflow-hidden">
+      <div className="glow-pool pointer-events-none absolute -bottom-40 left-1/2 h-72 w-[48rem] -translate-x-1/2 opacity-60" aria-hidden="true" />
+      <div className="relative mx-auto flex max-w-7xl flex-col gap-3 px-5 py-12 text-[0.95rem] text-muted-foreground md:flex-row md:items-center md:justify-between md:px-8">
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span>Free scope call.</span>
+          <span aria-hidden="true" className="size-1 rounded-full bg-amber" />
+          <span>Fixed quote.</span>
+          <span aria-hidden="true" className="size-1 rounded-full bg-amber" />
+          <span>Weekly demos.</span>
+        </p>
         <p>© {new Date().getFullYear()} {site.name}</p>
       </div>
     </footer>
