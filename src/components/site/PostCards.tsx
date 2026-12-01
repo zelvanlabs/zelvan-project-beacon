@@ -1,3 +1,4 @@
+import { PostArt } from "@/components/site/Illustrations";
 import { Link } from "@tanstack/react-router";
 import type { Post } from "@/lib/supabase";
 import { fmtDate } from "@/lib/posts-query";
@@ -17,10 +18,9 @@ export function Thumb({ post, className = "" }: { post: Post; className?: string
   ) : (
     <div
       aria-hidden="true"
-      className={"relative grid aspect-[16/10] w-full place-items-center overflow-hidden bg-gradient-to-br from-muted to-card " + className}
+      className={"relative aspect-[16/10] w-full overflow-hidden bg-card " + className}
     >
-      <div className="absolute -right-10 -top-10 size-40 rounded-full bg-gradient-to-b from-amber/60 to-coral/40 opacity-70" />
-      <span className="relative text-6xl font-bold text-foreground/80">{post.title.slice(0, 1)}</span>
+      <PostArt seed={post.title} />
     </div>
   );
 }

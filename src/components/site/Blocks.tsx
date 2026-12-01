@@ -6,17 +6,21 @@ import { Button } from "@/components/ui/button";
 import { HorizonSun } from "@/components/site/HorizonSun";
 import { SectionHead, stagger, track } from "@/components/site/Sections";
 
-export function PageHero({ eyebrow, title, intro, children }: { eyebrow: string; title: string; intro: string; children?: ReactNode }) {
+export function PageHero({ eyebrow, title, intro, children, art }: { eyebrow: string; title: string; intro: string; children?: ReactNode; art?: ReactNode }) {
   return (
     <section className="relative isolate overflow-hidden">
       <HorizonSun className="-z-10 right-[-30rem] top-[-2rem] w-[46rem] opacity-70 md:right-[-16rem] md:top-[-5rem]" />
-      <div className="mx-auto max-w-7xl px-5 pb-16 pt-16 md:px-8 md:pb-24 md:pt-24">
+      <div className="grid-floor" aria-hidden="true" />
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-16 md:grid-cols-12 md:px-8 md:pb-24 md:pt-24">
+        <div className={art ? "md:col-span-7" : "md:col-span-12"}>
         <p className="rise-in text-[1.05rem] font-semibold text-amber" style={{ "--i": 0 } as CSSProperties}>{eyebrow}</p>
         <h1 className="rise-in mt-6 max-w-[20ch] text-[clamp(2.5rem,5.6vw,4.8rem)] font-bold leading-[1.02] tracking-[-0.03em]" style={{ "--i": 1 } as CSSProperties}>
           {title}
         </h1>
         <p className="rise-in mt-8 max-w-[58ch] text-lg text-muted-foreground" style={{ "--i": 2 } as CSSProperties}>{intro}</p>
         {children && <div className="rise-in mt-10 flex flex-wrap items-center gap-x-8 gap-y-4" style={{ "--i": 3 } as CSSProperties}>{children}</div>}
+        </div>
+        {art && <div className="rise-in md:col-span-5" style={{ "--i": 3 } as CSSProperties}><div className="art-card relative aspect-[5/3] overflow-hidden rounded-chat border border-border bg-card/60 shadow-chat">{art}</div></div>}
       </div>
     </section>
   );
@@ -24,7 +28,7 @@ export function PageHero({ eyebrow, title, intro, children }: { eyebrow: string;
 
 export function StartButton({ label = "Start a project" }: { label?: string }) {
   return (
-    <Button asChild size="lg" className="rounded-lg font-semibold">
+    <Button asChild size="lg" className="btn-shine rounded-lg font-semibold">
       <Link to="/start">{label}</Link>
     </Button>
   );

@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Logo, Wordmark } from "@/components/Logo";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useContent } from "@/lib/content";
+import { ArtCard, serviceArt } from "@/components/site/Illustrations";
 
 const serviceLinks = ["/chatbots", "/websites", "/apps"] as const;
 
@@ -38,11 +39,12 @@ export function Services() {
           <li
             key={s.name}
             onPointerMove={track}
-            className="spot reveal rounded-card border border-border bg-card p-8 backdrop-blur-md transition-[border-color,translate] duration-300 hover:-translate-y-1 hover:border-border-hi"
+            className="group spot reveal rounded-card border border-border bg-card p-6 backdrop-blur-md transition-[border-color,translate] duration-300 hover:-translate-y-1 hover:border-border-hi md:p-7"
             style={stagger(i)}
           >
-            <p className="text-sm font-semibold text-amber" aria-hidden="true">{String(i + 1).padStart(2, "0")}</p>
-            <h3 className="mt-5 text-3xl">{s.name}</h3>
+            <ArtCard>{(() => { const A = serviceArt[i % serviceArt.length]; return <A />; })()}</ArtCard>
+            <p className="mt-6 text-sm font-semibold text-amber" aria-hidden="true">{String(i + 1).padStart(2, "0")}</p>
+            <h3 className="mt-3 text-3xl">{s.name}</h3>
             <p className="mt-3 text-muted-foreground">{s.desc}</p>
             <p className="mt-5 text-[0.95rem] text-night-meta">Typical deliverables: {s.items}.</p>
             <Link to={serviceLinks[i] ?? "/contact"} className="group mt-6 inline-flex items-center gap-2 text-amber hover:underline underline-offset-4">

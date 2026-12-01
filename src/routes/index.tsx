@@ -6,6 +6,8 @@ import { MoreLink } from "@/components/site/Blocks";
 import { ChatDemo } from "@/components/site/ChatDemo";
 import { HorizonSun } from "@/components/site/HorizonSun";
 import { Services, Process, Faq } from "@/components/site/Sections";
+import { Preloader } from "@/components/site/Preloader";
+import { Ticker } from "@/components/site/Ticker";
 import { Work } from "@/components/site/Work";
 import { Contact } from "@/components/site/Contact";
 import { publishedProjectsQuery } from "@/lib/projects-query";
@@ -75,7 +77,9 @@ function Index() {
   const rec = useContent("home.receptionist");
   return (
     <PageShell>
+      <Preloader />
       <div className="relative isolate overflow-x-clip">
+        <div className="grid-floor" aria-hidden="true" />
         <HorizonSun className="-z-10 right-[-34rem] top-[44rem] w-[56rem] md:right-[-20rem] md:top-[11rem] lg:right-[-15rem]" />
         <section id="top" aria-labelledby="hero-h" className="mx-auto grid max-w-7xl gap-14 px-5 pb-16 pt-16 md:grid-cols-12 md:px-8 md:pb-24 md:pt-24">
           <div className="md:col-span-7">
@@ -87,15 +91,20 @@ function Index() {
             </h1>
             <p className="rise-in mt-8 max-w-[52ch] text-lg text-muted-foreground" style={rise(4)}>{hero.intro}</p>
             <div className="rise-in mt-10 flex flex-wrap items-center gap-x-8 gap-y-4" style={rise(5)}>
-              <Button asChild size="lg" className="rounded-lg font-semibold"><Link to="/start">{hero.cta}</Link></Button>
+              <Button asChild size="lg" className="btn-shine rounded-lg font-semibold"><Link to="/start">{hero.cta}</Link></Button>
               <a href="#demo" className="text-foreground underline underline-offset-4 hover:text-amber">{hero.demoLink}</a>
             </div>
           </div>
-          <div className="md:col-span-5 md:pt-10">
+          <div className="relative md:col-span-5 md:pt-10">
+            <span className="float-chip absolute -left-6 top-2 z-10 hidden rounded-full border border-border-hi bg-background/80 px-3 py-1.5 text-sm backdrop-blur md:block">Answers 24/7</span>
+            <span className="float-chip absolute -right-3 top-1/2 z-10 hidden rounded-full border border-amber/60 bg-background/80 px-3 py-1.5 text-sm text-amber backdrop-blur md:block" style={{ animationDelay: "-1.5s" }}>Books appointments</span>
+            <span className="float-chip absolute -bottom-3 left-8 z-10 hidden rounded-full border border-border-hi bg-background/80 px-3 py-1.5 text-sm backdrop-blur md:block" style={{ animationDelay: "-3s" }}>Hands over to a person</span>
             <ChatDemo />
           </div>
         </section>
+        <Ticker variant="band" items={["Chatbots and AI agents", "AI receptionist", "Business websites", "Web apps and dashboards", "Fixed written quotes", "Weekly demos"]} />
         <Services />
+        <Ticker items={["Clinics and salons", "Local service businesses", "Online shops", "Agencies", "Real estate", "Restaurants and cafes", "Law firms and consultants"]} />
       </div>
       <section aria-labelledby="receptionist-h" className="hairline">
         <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">

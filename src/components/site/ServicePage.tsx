@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { Service } from "@/content/services";
 import { useContent } from "@/lib/content";
+import { AppArt, ChatbotArt, WebsiteArt } from "@/components/site/Illustrations";
 import { PageShell } from "@/components/site/PageShell";
 import { Band, CardGrid, CtaBand, FaqList, MoreLink, PageHero, StartButton, Timeline } from "@/components/site/Blocks";
 
@@ -16,7 +17,7 @@ export function ServicePage({ slug }: { slug: Service["slug"] }) {
   const others = slugs.filter((x) => x !== slug).map((x) => all[x]);
   return (
     <PageShell>
-      <PageHero eyebrow={s.eyebrow} title={s.title} intro={s.intro}>
+      <PageHero eyebrow={s.eyebrow} title={s.title} intro={s.intro} art={slug === "chatbots" ? <ChatbotArt /> : slug === "websites" ? <WebsiteArt /> : <AppArt />}>
         <StartButton />
         <Link to="/ai-receptionist" className="text-foreground underline underline-offset-4 hover:text-amber">See our AI receptionist</Link>
       </PageHero>

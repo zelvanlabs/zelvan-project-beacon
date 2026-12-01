@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { Bot, ChevronDown, Globe, LayoutDashboard, Menu, PhoneCall, X } from "lucide-react";
 import { Logo, Wordmark } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 import { useAuthUser } from "@/lib/auth";
 
+const navIcons = { "/chatbots": Bot, "/websites": Globe, "/apps": LayoutDashboard, "/ai-receptionist": PhoneCall } as const;
 export const serviceLinks = [
   { to: "/chatbots", label: "Chatbots", note: "Answer questions, book, qualify leads" },
   { to: "/websites", label: "Websites", note: "Fast sites that turn visitors into enquiries" },
@@ -56,14 +57,17 @@ export function Header() {
               </button>
               <div className="invisible absolute left-1/2 top-full z-50 w-80 -translate-x-1/2 translate-y-1 pt-3 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                 <ul className="rounded-card border border-border-hi bg-popover/95 p-2 shadow-chat backdrop-blur-md">
-                  {serviceLinks.map((l) => (
-                    <li key={l.to}>
-                      <Link to={l.to} className="block rounded-lg px-4 py-3 transition-colors hover:bg-muted focus-visible:bg-muted">
-                        <span className="block font-semibold text-foreground">{l.label}</span>
-                        <span className="block text-sm text-muted-foreground">{l.note}</span>
-                      </Link>
-                    </li>
-                  ))}
+                  {[...serviceLinks, { to: "/ai-receptionist", label: "AI receptionist", note: "Answers and books for clinics and local shops" }].map((l) => {
+                    const Icon = navIcons[l.to as keyof typeof navIcons];
+                    return (
+                      <li key={l.to}>
+                        <Link to={l.to} className="group/i flex items-start gap-3 rounded-lg px-4 py-3 transition-colors hover:bg-muted focus-visible:bg-muted">
+                          <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-lg border border-border-hi text-amber transition-transform group-hover/i:scale-110"><Icon className="size-4" aria-hidden="true" /></span>
+                          <span><span className="block font-semibold text-foreground">{l.label}</span><span className="block text-sm text-muted-foreground">{l.note}</span></span>
+                        </Link>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             </div>
@@ -86,7 +90,7 @@ export function Header() {
             ) : (
               <>
                 <Link to="/login" className={base + "text-muted-foreground hover:text-foreground"}>Login</Link>
-                <Button asChild className="h-10 rounded-lg px-5 text-[0.95rem] font-semibold"><Link to="/register">Register</Link></Button>
+                <Button asChild className="btn-shine h-10 rounded-lg px-5 text-[0.95rem] font-semibold"><Link to="/register">Register</Link></Button>
               </>
             )}
           </nav>

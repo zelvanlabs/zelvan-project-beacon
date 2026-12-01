@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ReceptionistArt } from "@/components/site/Illustrations";
 import { PageShell } from "@/components/site/PageShell";
 import { Band, CardGrid, CtaBand, FaqList, PageHero, StartButton, Timeline } from "@/components/site/Blocks";
 import { loadContent, useContent } from "@/lib/content";
@@ -14,7 +15,7 @@ function Page() {
   const c = useContent("page.receptionist");
   return (
     <PageShell>
-      <PageHero eyebrow={c.eyebrow} title={c.title} intro={c.intro}>
+      <PageHero eyebrow={c.eyebrow} title={c.title} intro={c.intro} art={<ReceptionistArt />}>
         <StartButton label="Book a free scope call" />
         <Link to="/chatbots" className="text-foreground underline underline-offset-4 hover:text-amber">Looking for a custom chatbot?</Link>
       </PageHero>
