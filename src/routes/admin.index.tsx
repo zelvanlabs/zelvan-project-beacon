@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/lib/supabase";
 import { useMemo } from "react";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import { formatDistanceToNow } from "date-fns";
@@ -19,6 +20,8 @@ const chartConfig = { count: { label: "Leads", color: "var(--verdigris)" } } sat
 
 function Page() {
   const q = useQuery(leadsQuery);
+  const orders = useQuery({ queryKey: ["admin-orders-stats"], queryFn: async () => ((await supabase.from("orders").select("status")).data ?? []) as { status: string }[] });
+  const od = orders.data ?? [];
   const leads = q.data ?? [];
   const weeks = useMemo(() => weeklyBuckets(leads.map((l) => l.created_at)), [leads]);
   const stats = [
@@ -41,6 +44,12 @@ function Page() {
           </div>
         ))}
       </dl>
+
+      <Link to="/admin/orders" className={`${panelClass} mt-6 grid grid-cols-3 divide-x divide-mist hover:bg-muted`} aria-label="Orders">
+        {[["New requests", od.filter((o) => o.status === "requested").length], ["Invoiced", od.filter((o) => o.status === "invoiced").length], ["Active services", od.filter((o) => o.status === "active").length]].map(([l, v]) => (
+          <div key={String(l)} className="p-5"><p className="text-sm text-ink-soft">{l}</p><p className="mt-1 text-3xl font-bold">{orders.isPending ? "-" : v}</p></div>
+        ))}
+      </Link>
 
       <section className={`${panelClass} mt-6 p-5`} aria-labelledby="chart-h">
         <h2 id="chart-h" className="text-lg">Leads per week</h2>

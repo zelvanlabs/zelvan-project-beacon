@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, Outlet, useNavigate } from "@tanstack/react-router";
-import { Bot, Home, LayoutGrid, LogOut, Menu, PackageCheck, X } from "lucide-react";
+import { Bot, Home, LayoutGrid, LogOut, Menu, PackageCheck, UserRound, X } from "lucide-react";
 import { Logo, Wordmark } from "@/components/Logo";
 import { supabase } from "@/lib/supabase";
 import { displayName, useAuthUser } from "@/lib/auth";
@@ -15,6 +15,7 @@ const nav = [
   { to: "/app", label: "Zel, your agent", icon: Bot, exact: true },
   { to: "/app/services", label: "Services", icon: LayoutGrid, exact: false },
   { to: "/app/subscriptions", label: "My services", icon: PackageCheck, exact: false },
+  { to: "/app/account", label: "Account", icon: UserRound, exact: false },
 ] as const;
 
 function AppLayout() {

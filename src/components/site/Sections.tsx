@@ -149,6 +149,7 @@ export function Footer() {
               <li><Link to="/work" className={a}>Work</Link></li>
               <li><Link to="/blog" className={a}>Blog</Link></li>
               <li><Link to="/contact" className={a}>Contact</Link></li>
+              <li><Link to="/login" className={a}>Log in</Link></li>
             </ul>
           </nav>
         </div>
@@ -161,7 +162,7 @@ export function Footer() {
               </span>
             ))}
           </p>
-          <p>&copy; {new Date().getFullYear()} Zelvan Labs</p>
+          <p className="flex flex-wrap items-center gap-x-4"><Link to="/privacy" className={a}>Privacy</Link><Link to="/terms" className={a}>Terms</Link><span>&copy; {new Date().getFullYear()} Zelvan Labs</span></p>
         </div>
       </div>
     </footer>
