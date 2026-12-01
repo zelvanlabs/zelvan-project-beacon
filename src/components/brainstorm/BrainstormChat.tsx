@@ -7,7 +7,8 @@ import { PlanPanel, hasPlan } from "@/components/brainstorm/PlanPanel";
 import { Button } from "@/components/ui/button";
 import { Markdown } from "@/lib/markdown";
 import { supabase, type Plan } from "@/lib/supabase";
-import { ACCEPT, ANON_LIMIT, ChatError, MAX_FILES, MAX_FILE_BYTES, claimAnonChats, streamChat, submitBrainstormLead, type ChatMsg } from "@/lib/brainstorm";
+import { ACCEPT, ANON_LIMIT, ChatError, MAX_FILES, MAX_FILE_BYTES, buildBlueprint, claimAnonChats, streamChat, submitBrainstormLead, type Blueprint, type ChatMsg } from "@/lib/brainstorm";
+import { BlueprintReport } from "@/components/brainstorm/BlueprintDiagram";
 
 const GREETING: ChatMsg = {
   id: "greeting",
@@ -38,6 +39,11 @@ export function BrainstormChat({ embedded = false }: { embedded?: boolean }) {
   const [history, setHistory] = useState<ChatRow[] | null>(null);
   const [showHistory, setShowHistory] = useState(false);
   const [drag, setDrag] = useState(false);
+  const [stage, setStage] = useState<"chat" | "building" | "report">("chat");
+  const [blueprint, setBlueprint] = useState<Blueprint | null>(null);
+  const [choices, setChoices] = useState<{ question: string; options: string[]; multi: boolean } | null>(null);
+  const [picked, setPicked] = useState<string[]>([]);
+  const [review, setReview] = useState(false);
   const [cards, setCards] = useState<{ slug: string; name: string; tagline: string }[]>([]);
   const abort = useRef<AbortController | null>(null);
   const log = useRef<HTMLDivElement>(null);
@@ -92,16 +98,16 @@ export function BrainstormChat({ embedded = false }: { embedded?: boolean }) {
   }
   const onDrop = (e: DragEvent) => { e.preventDefault(); setDrag(false); if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files); };
 
-  async function send(e?: FormEvent) {
+  async function send(e?: FormEvent, override?: string) {
     e?.preventDefault();
-    const text = input.trim();
+    const text = (override ?? input).trim();
     if ((!text && files.length === 0) || busy) return;
     if (!user && userCount >= ANON_LIMIT) { setGate(true); return; }
     const sending = files;
     const mine: ChatMsg = { id: uid(), role: "user", content: text || "(attachment)", files: sending.map((f) => f.name) };
     const replyId = uid();
     setMessages((m) => [...m, mine, { id: replyId, role: "assistant", content: "" }]);
-    setInput(""); setFiles([]); setBusy(true); setStatus("");
+    setInput(""); setFiles([]); setBusy(true); setStatus(""); setChoices(null); setPicked([]); setReview(false);
     abort.current = new AbortController();
     let failed = false;
     try {
@@ -113,6 +119,8 @@ export function BrainstormChat({ embedded = false }: { embedded?: boolean }) {
           else if (ev.type === "plan") { setPlan(ev.plan); }
           else if (ev.type === "status") setStatus(ev.text);
           else if (ev.type === "contact") setShowContact(true);
+          else if (ev.type === "choices") setChoices({ question: ev.question, options: ev.options, multi: ev.multi });
+          else if (ev.type === "review") setReview(true);
           else if (ev.type === "service") setCards((cs) => (cs.some((c) => c.slug === ev.slug) ? cs : [...cs, { slug: ev.slug, name: ev.name, tagline: ev.tagline }]));
           else if (ev.type === "error") { failed = true; setMessages((m) => m.map((x) => (x.id === replyId ? { ...x, content: ev.message } : x))); }
         },
@@ -137,7 +145,7 @@ export function BrainstormChat({ embedded = false }: { embedded?: boolean }) {
 
   function newChat() {
     abort.current?.abort();
-    setMessages([GREETING]); setCards([]); setPlan(null); setSessionId(null); setUserCount(0); setSent(false); setShowContact(false); setGate(false); setFiles([]); setInput(""); setBusy(false); setShowHistory(false);
+    setStage("chat"); setBlueprint(null); setChoices(null); setReview(false); setMessages([GREETING]); setCards([]); setPlan(null); setSessionId(null); setUserCount(0); setSent(false); setShowContact(false); setGate(false); setFiles([]); setInput(""); setBusy(false); setShowHistory(false);
   }
 
   async function openChat(id: string) {
@@ -146,13 +154,26 @@ export function BrainstormChat({ embedded = false }: { embedded?: boolean }) {
       supabase.from("brainstorm_sessions").select("plan,status,user_message_count").eq("id", id).maybeSingle(),
     ]);
     setMessages([GREETING, ...((ms ?? []) as { id: string; role: "user" | "assistant"; content: string; attachments: { name: string }[] }[]).map((m) => ({ id: m.id, role: m.role, content: m.content, files: m.attachments?.map((a) => a.name) }))]);
-    setPlan((s?.plan as Plan) ?? null); setSessionId(id); setUserCount(s?.user_message_count ?? 0); setSent(s?.status === "submitted"); setShowContact(false); setShowHistory(false);
+    setChoices(null); setReview(false); setPlan((s?.plan as Plan) ?? null); setSessionId(id); setUserCount(s?.user_message_count ?? 0); setSent(s?.status === "submitted"); setShowContact(false); setShowHistory(false);
+  }
+
+  async function startBlueprint() {
+    if (!sessionId || stage === "building") return;
+    setStage("building");
+    const t0 = Date.now();
+    try {
+      const bp = await buildBlueprint(sessionId, true);
+      await new Promise((r) => setTimeout(r, Math.max(0, 6500 - (Date.now() - t0))));
+      setBlueprint(bp); setStage("report"); window.scrollTo({ top: 0 });
+    } catch (e) {
+      setStage("chat"); toast.error(e instanceof Error ? e.message : "Could not build the blueprint right now.");
+    }
   }
 
   const canSend = !busy && (input.trim().length > 0 || files.length > 0);
   const left = Math.max(0, ANON_LIMIT - userCount);
 
-  const body = (
+  const chatSection = (
       <section aria-labelledby="bs-h" className={embedded ? "px-5 py-6 md:px-8" : "mx-auto max-w-7xl px-5 pb-16 pt-10 md:px-8 md:pt-14"}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -224,6 +245,30 @@ export function BrainstormChat({ embedded = false }: { embedded?: boolean }) {
                     <span className="mt-2 block text-sm text-amber">{user ? "View and request it" : "Create a free account to request it"}</span>
                   </Link>
                 ))}
+                {choices && !busy && (
+                  <div className="rise-in rounded-card border border-amber/50 bg-card p-4">
+                    <p className="font-semibold">{choices.question}</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {choices.options.map((o) => {
+                        const on = picked.includes(o);
+                        return (
+                          <button key={o} type="button" aria-pressed={choices.multi ? on : undefined}
+                            onClick={() => (choices.multi ? setPicked((p) => (on ? p.filter((x) => x !== o) : [...p, o])) : void send(undefined, o))}
+                            className={"rounded-full border px-4 py-2 text-sm transition-colors hover:border-amber hover:text-amber " + (on ? "border-amber bg-amber/15 text-amber" : "border-border-hi text-foreground")}>{o}</button>
+                        );
+                      })}
+                    </div>
+                    {choices.multi && <Button type="button" size="sm" disabled={picked.length === 0} onClick={() => void send(undefined, picked.join(", "))} className="mt-3 rounded-lg font-semibold">Send my answers</Button>}
+                    <p className="mt-3 text-xs text-night-meta">Or type your own answer below.</p>
+                  </div>
+                )}
+                {review && !sent && !busy && (
+                  <div className="rise-in rounded-card border border-amber/60 bg-card p-4">
+                    <p className="font-semibold">Your plan is ready to check</p>
+                    <p className="mt-1 text-sm text-muted-foreground">Look at it on the right. If it matches your idea, Zel will turn it into a blueprint with a diagram.</p>
+                    <Button type="button" onClick={() => void startBlueprint()} className="btn-shine mt-3 rounded-lg font-semibold">Looks right, build my blueprint</Button>
+                  </div>
+                )}
                 {showContact && !sent && sessionId && (
                   <ContactCard sessionId={sessionId} email={user?.email ?? ""} onDone={() => { setSent(true); setShowContact(false); setMessages((m) => [...m, { id: uid(), role: "assistant", content: "Thank you. Your plan and details are with our team, and a person will reply within one business day." }]); }} />
                 )}
@@ -268,12 +313,36 @@ export function BrainstormChat({ embedded = false }: { embedded?: boolean }) {
 
           <div className={"lg:col-span-5 " + (tab === "plan" ? "" : "hidden lg:block")}>
             <div className="lg:sticky lg:top-6">
+              {hasPlan(plan) && sessionId && !sent && (
+                <Button type="button" onClick={() => void startBlueprint()} variant={review ? "default" : "outline"} className={"mb-3 w-full rounded-lg font-semibold " + (review ? "btn-shine" : "")}>Looks right? Build my blueprint</Button>
+              )}
               <PlanPanel plan={plan} sent={sent} onSend={() => { if (!sessionId) { toast.error("Chat with Zel first, then send your plan."); return; } setShowContact(true); setTab("chat"); }} />
             </div>
           </div>
         </div>
       </section>
   );
+  const wrap = embedded ? "px-5 py-8 md:px-8" : "mx-auto max-w-5xl px-5 pb-20 pt-10 md:px-8 md:pt-14";
+  const body =
+    stage === "building" ? <BuildingScreen /> :
+    stage === "report" && blueprint ? (
+      <section className={wrap}>
+        <BlueprintReport bp={blueprint} title={plan?.title} actions={
+          <div className="space-y-4">
+            {sent ? (
+              <p className="rounded-card border border-border-hi px-5 py-4">Sent to our team. A person will reply within one business day.</p>
+            ) : showContact && sessionId ? (
+              <ContactCard sessionId={sessionId} email={user?.email ?? ""} onDone={() => { setSent(true); setShowContact(false); }} />
+            ) : (
+              <div className="flex flex-wrap gap-3">
+                <Button type="button" onClick={() => setShowContact(true)} className="btn-shine rounded-lg font-semibold">This is right, send it to our team</Button>
+                <Button type="button" variant="outline" onClick={() => setStage("chat")} className="rounded-lg">Change something with Zel</Button>
+              </div>
+            )}
+          </div>
+        } />
+      </section>
+    ) : chatSection;
   return embedded ? body : <PageShell>{body}</PageShell>;
 }
 
@@ -318,5 +387,24 @@ function ContactCard({ sessionId, email, onDone }: { sessionId: string; email: s
       {err && <p role="alert" className="mt-3 text-sm text-destructive">{err}</p>}
       <Button type="submit" disabled={busy} className="mt-4 rounded-lg font-semibold">{busy ? "Sending..." : "Send to our team"}</Button>
     </form>
+  );
+}
+
+const BUILD_STEPS = ["Reading everything you told Zel", "Turning your thinking into a prototype", "Mapping how people will use it", "Designing what it remembers and what it forgets", "Drawing your diagram"];
+function BuildingScreen() {
+  const [i, setI] = useState(0);
+  useEffect(() => { const t = setInterval(() => setI((x) => Math.min(x + 1, BUILD_STEPS.length - 1)), 1400); return () => clearInterval(t); }, []);
+  return (
+    <section className="relative isolate grid min-h-[70vh] place-items-center overflow-hidden px-5 py-16 text-center" aria-live="polite">
+      <div className="glow-pool pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[28rem] w-[44rem] -translate-x-1/2 -translate-y-1/2 opacity-70" aria-hidden="true" />
+      {[12, 28, 46, 63, 78, 90].map((l, k) => <span key={k} aria-hidden="true" className="twinkle absolute size-1 rounded-full bg-amber" style={{ left: `${l}%`, top: `${15 + ((k * 37) % 60)}%`, animationDelay: `${k * 0.6}s` }} />)}
+      <div>
+        <div className="mx-auto grid size-20 place-items-center rounded-full border border-amber/60"><span className="pulse-dot size-4 rounded-full bg-amber" /></div>
+        <h1 className="mt-8 text-3xl md:text-4xl">Building your blueprint</h1>
+        <p key={i} className="rise-in mt-4 min-h-7 text-lg text-muted-foreground">{BUILD_STEPS[i]}...</p>
+        <div className="pre-bar mx-auto mt-8"><span style={{ animationDuration: "7s" }} /></div>
+        <p className="mt-6 text-sm text-night-meta">This takes a few seconds. Please stay on this page.</p>
+      </div>
+    </section>
   );
 }

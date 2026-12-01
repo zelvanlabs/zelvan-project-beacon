@@ -431,3 +431,10 @@ html.night-root body {
   .art-float, .art-float-b, .art-pop, .art-bar, .art-typing circle, .art-draw, .art-cursor, .art-ring, .marquee, .float-chip, .pre-chip, .zel-pill::before { animation: none !important; }
   .preloader { display: none; }
 }
+
+@keyframes bp-flow { to { stroke-dashoffset: -24; } }
+.bp-flow { animation: bp-flow 1.1s linear infinite; }
+.bp-node { transition: transform 200ms ease; }
+.bp-node:hover rect:first-of-type, .bp-node:focus-visible rect:first-of-type { stroke: var(--amber); }
+.bp-node:focus-visible { outline: none; }
+@media (prefers-reduced-motion: reduce) { .bp-flow { animation: none; } }

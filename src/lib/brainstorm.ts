@@ -33,6 +33,8 @@ export type StreamEvent =
   | { type: "plan"; plan: Plan }
   | { type: "status"; text: string }
   | { type: "contact" }
+  | { type: "choices"; question: string; options: string[]; multi: boolean }
+  | { type: "review" }
   | { type: "service"; slug: string; name: string; tagline: string }
   | { type: "done" }
   | { type: "error"; message: string };
@@ -75,6 +77,8 @@ export async function streamChat(opts: { message: string; files: File[]; session
       else if (ev === "plan") opts.onEvent({ type: "plan", plan: d as Plan });
       else if (ev === "status") opts.onEvent({ type: "status", text: String(d.text ?? "") });
       else if (ev === "contact") opts.onEvent({ type: "contact" });
+      else if (ev === "review") opts.onEvent({ type: "review" });
+      else if (ev === "choices") opts.onEvent({ type: "choices", question: String(d.question ?? ""), options: Array.isArray(d.options) ? d.options.map(String) : [], multi: d.multi === true });
       else if (ev === "service") opts.onEvent({ type: "service", slug: String(d.slug ?? ""), name: String(d.name ?? ""), tagline: String(d.tagline ?? "") });
       else if (ev === "done") opts.onEvent({ type: "done" });
       else if (ev === "error") opts.onEvent({ type: "error", message: String(d.message ?? "Something went wrong.") });
@@ -106,4 +110,18 @@ export function planToMarkdown(p: Plan): string {
     l("Open questions", p.questions),
     "\n_Drafted with Zel at Zelvan Labs. Scope, timeline and quote are confirmed by the team._",
   ].join("\n");
+}
+
+export type BlueprintNode = { id: string; label: string; kind: "channel" | "ai" | "tool" | "memory" | "data" | "human"; detail?: string };
+export type Blueprint = {
+  headline: string; nodes: BlueprintNode[]; edges: { from: string; to: string; label?: string }[];
+  memory: { short_term?: string; long_term?: string; privacy?: string; retention?: string };
+  journey: string[]; phases: { name: string; items: string[] }[]; needs: string[]; assumptions: string[];
+};
+
+export async function buildBlueprint(sessionId: string, refresh = false): Promise<Blueprint> {
+  const res = await fetch(ENDPOINT, { method: "POST", headers: { ...(await authHeaders()), "Content-Type": "application/json" }, body: JSON.stringify({ action: "blueprint", session_id: sessionId, refresh, anon_token: anonToken() }) });
+  const j = (await res.json().catch(() => ({}))) as { blueprint?: Blueprint; error?: string };
+  if (!res.ok || !j.blueprint) throw new Error(j.error ?? "Could not build the blueprint right now.");
+  return j.blueprint;
 }

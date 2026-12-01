@@ -8,6 +8,8 @@ import { filterLeads, type LeadFilters } from "@/lib/admin-helpers";
 import { leadsQuery } from "@/lib/admin-queries";
 import { leadsToCsv, serviceLabels, services, statusLabels, statuses } from "@/lib/labels";
 import { site } from "@/config/site";
+import { BlueprintDiagram } from "@/components/brainstorm/BlueprintDiagram";
+import type { Blueprint } from "@/lib/brainstorm";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 import { panelClass, selectClass } from "@/components/admin/fields";
 import { Button } from "@/components/ui/button";
@@ -230,6 +232,9 @@ function PlanView({ plan }: { plan: Plan }) {
     <section className="mt-5 rounded-[2px] border border-mist p-3" aria-label="Project plan from the brainstormer">
       <h3 className="text-sm font-medium">Plan from the brainstormer{plan.title ? `: ${plan.title}` : ""}</h3>
       {plan.summary && <p className="mt-1 text-sm">{plan.summary}</p>}
+      {(plan as { blueprint?: Blueprint }).blueprint && (
+        <div className="theme-night mt-3 rounded-[2px] bg-[#06222A] p-3 text-white"><p className="mb-2 text-xs font-semibold uppercase tracking-wide text-white/70">Blueprint the visitor generated</p><BlueprintDiagram bp={(plan as { blueprint: Blueprint }).blueprint} /></div>
+      )}
       {list("Goals", plan.goals)}
       {plan.features && plan.features.length > 0 && list("Features", plan.features.map((f) => `${f.name}${f.priority ? ` (${f.priority})` : ""}${f.note ? `: ${f.note}` : ""}`))}
       {plan.phases?.map((ph) => <div key={ph.name}>{list(`Phase: ${ph.name}`, ph.items)}</div>)}
