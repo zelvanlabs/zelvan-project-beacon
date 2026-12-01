@@ -3,6 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { Logo, Wordmark } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
+import { useAuthUser } from "@/lib/auth";
 
 export const serviceLinks = [
   { to: "/chatbots", label: "Chatbots", note: "Answer questions, book, qualify leads" },
@@ -19,6 +20,7 @@ const links = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const user = useAuthUser();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const is = (to: string) => path === to || path.startsWith(to + "/");
   const servicesOn = serviceLinks.some((l) => is(l.to));
@@ -79,9 +81,14 @@ export function Header() {
                 </Link>
               );
             })}
-            <Button asChild className="h-10 rounded-lg px-5 text-[0.95rem] font-semibold">
-              <Link to="/start">Start a project</Link>
-            </Button>
+            {user ? (
+              <Button asChild className="h-10 rounded-lg px-5 text-[0.95rem] font-semibold"><Link to="/app">Open app</Link></Button>
+            ) : (
+              <>
+                <Link to="/login" className={base + "text-muted-foreground hover:text-foreground"}>Login</Link>
+                <Button asChild className="h-10 rounded-lg px-5 text-[0.95rem] font-semibold"><Link to="/register">Register</Link></Button>
+              </>
+            )}
           </nav>
           <button
             type="button"
@@ -106,9 +113,14 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <Button asChild size="lg" className="mt-6 w-full rounded-lg font-semibold">
-            <Link to="/start" onClick={() => setOpen(false)}>Start a project</Link>
-          </Button>
+          {user ? (
+            <Button asChild size="lg" className="mt-6 w-full rounded-lg font-semibold"><Link to="/app" onClick={() => setOpen(false)}>Open app</Link></Button>
+          ) : (
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              <Button asChild size="lg" variant="outline" className="rounded-lg font-semibold"><Link to="/login" onClick={() => setOpen(false)}>Login</Link></Button>
+              <Button asChild size="lg" className="rounded-lg font-semibold"><Link to="/register" onClick={() => setOpen(false)}>Register</Link></Button>
+            </div>
+          )}
         </nav>
       )}
     </header>

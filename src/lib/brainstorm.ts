@@ -33,6 +33,7 @@ export type StreamEvent =
   | { type: "plan"; plan: Plan }
   | { type: "status"; text: string }
   | { type: "contact" }
+  | { type: "service"; slug: string; name: string; tagline: string }
   | { type: "done" }
   | { type: "error"; message: string };
 
@@ -74,6 +75,7 @@ export async function streamChat(opts: { message: string; files: File[]; session
       else if (ev === "plan") opts.onEvent({ type: "plan", plan: d as Plan });
       else if (ev === "status") opts.onEvent({ type: "status", text: String(d.text ?? "") });
       else if (ev === "contact") opts.onEvent({ type: "contact" });
+      else if (ev === "service") opts.onEvent({ type: "service", slug: String(d.slug ?? ""), name: String(d.name ?? ""), tagline: String(d.tagline ?? "") });
       else if (ev === "done") opts.onEvent({ type: "done" });
       else if (ev === "error") opts.onEvent({ type: "error", message: String(d.message ?? "Something went wrong.") });
     }

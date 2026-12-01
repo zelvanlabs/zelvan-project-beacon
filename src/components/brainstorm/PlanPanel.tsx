@@ -1,4 +1,4 @@
-import { Download, Sparkles } from "lucide-react";
+import { Download, Route } from "lucide-react";
 import type { Plan } from "@/lib/supabase";
 import { planToMarkdown } from "@/lib/brainstorm";
 import { Button } from "@/components/ui/button";
@@ -18,7 +18,7 @@ export function PlanPanel({ plan, onSend, sent }: { plan: Plan | null; onSend: (
   if (!hasPlan(plan)) {
     return (
       <div className="flex h-full min-h-[22rem] flex-col items-center justify-center rounded-chat border border-dashed border-border-hi p-8 text-center">
-        <Sparkles className="size-8 text-amber" aria-hidden="true" />
+        <Route className="size-8 text-amber" aria-hidden="true" />
         <h2 className="mt-5 text-2xl">Your plan appears here</h2>
         <p className="mt-2 max-w-[32ch] text-muted-foreground">As you talk, Zel sketches goals, features and phases so you can see what is taking shape.</p>
         <div className="mt-8 w-full max-w-xs space-y-3" aria-hidden="true">
