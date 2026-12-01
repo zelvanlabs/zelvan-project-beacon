@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { PageShell } from "@/components/site/PageShell";
@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/lib/supabase";
 import { useAuthUser } from "@/lib/auth";
+import { Turnstile, captchaEnabled } from "@/components/auth/Turnstile";
 
 export function AuthCard({ mode }: { mode: "login" | "register" }) {
   const reg = mode === "register";
@@ -17,6 +18,9 @@ export function AuthCard({ mode }: { mode: "login" | "register" }) {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
+  const [captcha, setCaptcha] = useState("");
+  const [cKey, setCKey] = useState(0);
+  const onToken = useCallback((t: string) => setCaptcha(t), []);
 
   useEffect(() => { if (user) void navigate({ to: "/app" }); }, [user, navigate]);
 
@@ -28,24 +32,27 @@ export function AuthCard({ mode }: { mode: "login" | "register" }) {
   async function submit(e: FormEvent) {
     e.preventDefault();
     if (busy) return;
+    if (captchaEnabled && !captcha) { toast.error("Please complete the check first."); return; }
     setBusy(true); setNotice("");
     try {
       if (reg) {
-        const { data, error } = await supabase.auth.signUp({ email: email.trim(), password, options: { emailRedirectTo: `${window.location.origin}/app`, data: { full_name: name.trim() } } });
+        const { data, error } = await supabase.auth.signUp({ email: email.trim(), password, options: { emailRedirectTo: `${window.location.origin}/app`, data: { full_name: name.trim() }, captchaToken: captcha || undefined } });
         if (error) throw error;
         if (!data.session) setNotice("Check your email and click the confirmation link to finish creating your account.");
       } else {
-        const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+        const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password, options: { captchaToken: captcha || undefined } });
         if (error) throw error;
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Something went wrong. Please try again.");
-    } finally { setBusy(false); }
+    } finally { setBusy(false); setCKey((k) => k + 1); }
   }
 
   async function reset() {
     if (!email.trim()) { toast.error("Type your email first, then press Forgot password."); return; }
-    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/login` });
+    if (captchaEnabled && !captcha) { toast.error("Please complete the check first."); return; }
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/reset-password`, captchaToken: captcha || undefined });
+    setCKey((k) => k + 1);
     if (error) toast.error(error.message); else setNotice("If that email has an account, a reset link is on its way.");
   }
 
@@ -63,6 +70,7 @@ export function AuthCard({ mode }: { mode: "login" | "register" }) {
             )}
             <div><Label htmlFor="au-email">Email</Label><Input id="au-email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1.5" /></div>
             <div><Label htmlFor="au-pass">Password</Label><Input id="au-pass" type="password" autoComplete={reg ? "new-password" : "current-password"} required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1.5" /></div>
+            <Turnstile onToken={onToken} resetKey={cKey} />
             {notice && <p role="status" className="rounded-lg border border-border-hi px-3 py-2 text-sm">{notice}</p>}
             <Button type="submit" disabled={busy} className="w-full rounded-lg font-semibold">{busy ? "Please wait..." : reg ? "Create account" : "Log in"}</Button>
           </form>

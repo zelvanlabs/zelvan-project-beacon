@@ -9,6 +9,13 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: { persistSession: isBrowser, autoRefreshToken: isBrowser, detectSessionInUrl: isBrowser },
 });
 
+// Remember that this browser arrived through a password-reset link, so /reset-password can show its form.
+if (typeof window !== "undefined") {
+  supabase.auth.onAuthStateChange((event) => {
+    if (event === "PASSWORD_RECOVERY") { try { sessionStorage.setItem("zl-recovery", "1"); } catch { /* ignore */ } }
+  });
+}
+
 export type Service = "chatbot" | "website" | "webapp" | "other";
 export type LeadStatus = "new" | "contacted" | "qualified" | "proposal" | "won" | "lost";
 
