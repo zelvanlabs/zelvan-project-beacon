@@ -139,7 +139,7 @@ export function BrainstormChat({ embedded = false }: { embedded?: boolean }) {
   }
 
   async function signIn() {
-    const { error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}/app` } });
+    const { error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}/app/zel` } });
     if (error) toast.error(error.message.includes("provider") ? "Google sign-in is not switched on yet. Please use the contact form for now." : error.message);
   }
 
