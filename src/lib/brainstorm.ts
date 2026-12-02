@@ -72,16 +72,16 @@ export async function streamChat(opts: { message: string; files: File[]; session
       if (!ev || data === undefined) continue;
       let d: Record<string, unknown> = {};
       try { d = JSON.parse(data); } catch { continue; }
-      if (ev === "session") opts.onEvent({ type: "session", session_id: String(d.session_id) });
-      else if (ev === "text") opts.onEvent({ type: "text", delta: String(d.delta ?? "") });
+      if (ev === "session") opts.onEvent({ type: "session", session_id: String(d['session_id']) });
+      else if (ev === "text") opts.onEvent({ type: "text", delta: String(d['delta'] ?? "") });
       else if (ev === "plan") opts.onEvent({ type: "plan", plan: d as Plan });
-      else if (ev === "status") opts.onEvent({ type: "status", text: String(d.text ?? "") });
+      else if (ev === "status") opts.onEvent({ type: "status", text: String(d['text'] ?? "") });
       else if (ev === "contact") opts.onEvent({ type: "contact" });
       else if (ev === "review") opts.onEvent({ type: "review" });
-      else if (ev === "choices") opts.onEvent({ type: "choices", question: String(d.question ?? ""), options: Array.isArray(d.options) ? d.options.map(String) : [], multi: d.multi === true });
-      else if (ev === "service") opts.onEvent({ type: "service", slug: String(d.slug ?? ""), name: String(d.name ?? ""), tagline: String(d.tagline ?? "") });
+      else if (ev === "choices") opts.onEvent({ type: "choices", question: String(d['question'] ?? ""), options: Array.isArray(d['options']) ? d['options'].map(String) : [], multi: d['multi'] === true });
+      else if (ev === "service") opts.onEvent({ type: "service", slug: String(d['slug'] ?? ""), name: String(d['name'] ?? ""), tagline: String(d['tagline'] ?? "") });
       else if (ev === "done") opts.onEvent({ type: "done" });
-      else if (ev === "error") opts.onEvent({ type: "error", message: String(d.message ?? "Something went wrong.") });
+      else if (ev === "error") opts.onEvent({ type: "error", message: String(d['message'] ?? "Something went wrong.") });
     }
   }
 }

@@ -4,7 +4,7 @@ import { ArrowRight, Bot, LayoutGrid, PackageCheck } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { displayName, useAuthUser } from "@/lib/auth";
 import { orderStatusLabel, type OrderRow, type ServiceRow } from "@/lib/app-data";
-import { ArtCard, serviceArt } from "@/components/site/Illustrations";
+import { ArtCard, ServiceArt } from "@/components/site/Illustrations";
 
 export const Route = createFileRoute("/app/")({ component: Page });
 
@@ -40,9 +40,9 @@ function Page() {
       <section className="mt-10" aria-labelledby="svc-h">
         <div className="flex items-end justify-between gap-3"><h2 id="svc-h" className="text-2xl">What we build</h2><Link to="/app/services" className="text-sm text-amber underline-offset-4 hover:underline">See all</Link></div>
         <ul className="mt-4 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {(services.data ?? []).map((s, i) => { const A = serviceArt[i % serviceArt.length]; return (
-            <li key={s.id}><Link to="/app/services" hash={s.slug} className="group block"><ArtCard><A /></ArtCard><h3 className="mt-3 text-lg">{s.name}</h3><p className="text-sm text-muted-foreground">{s.tagline}</p></Link></li>
-          ); })}
+          {(services.data ?? []).map((s, i) => (
+            <li key={s.id}><Link to="/app/services" hash={s.slug} className="group block"><ArtCard><ServiceArt index={i} /></ArtCard><h3 className="mt-3 text-lg">{s.name}</h3><p className="text-sm text-muted-foreground">{s.tagline}</p></Link></li>
+          ))}
         </ul>
       </section>
     </div>

@@ -33,8 +33,8 @@ export function BlueprintDiagram({ bp }: { bp: Blueprint }) {
   const kinds = [...new Set(bp.nodes.map((n) => n.kind))];
   return (
     <div>
-      <div className="overflow-x-auto rounded-card border border-border bg-card/60 p-2">
-        <svg viewBox={`0 0 ${g.width} ${g.height}`} style={{ minWidth: Math.min(g.width, 980) }} className="h-auto w-full" role="img" aria-label="Diagram of how the system will work">
+      <div className="overflow-x-auto rounded-card border border-border bg-card/60 p-2" role="group" aria-label="Diagram, scrolls sideways on small screens" tabIndex={0}>
+        <svg viewBox={`0 0 ${g.width} ${g.height}`} style={{ minWidth: Math.min(g.width, 900) }} className="h-auto w-full" role="img" aria-label="Diagram of how the system will work">
           <defs>
             <marker id="bp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--amber)" /></marker>
             <linearGradient id="bp-ai" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--amber)" /><stop offset="1" stopColor="var(--coral, var(--amber))" /></linearGradient>
@@ -48,7 +48,7 @@ export function BlueprintDiagram({ bp }: { bp: Blueprint }) {
             return (
               <g key={i}>
                 <path d={d} fill="none" stroke="var(--amber)" strokeOpacity="0.85" strokeWidth="1.8" strokeDasharray="6 6" className="bp-flow" markerEnd="url(#bp-arrow)" />
-                {e.label && (<g><rect x={lx - e.label.length * 3.1 - 5} y={ly - 9} width={e.label.length * 6.2 + 10} height="16" rx="8" fill="#06222A" stroke="rgba(255,255,255,0.15)" /><text x={lx} y={ly + 3} textAnchor="middle" fontSize="10" fill="rgba(255,255,255,0.8)">{e.label}</text></g>)}
+                {e.label && (<g><rect x={lx - e.label.length * 3.4 - 5} y={ly - 9} width={e.label.length * 6.8 + 10} height="16" rx="8" fill="#06222A" stroke="rgba(255,255,255,0.15)" /><text x={lx} y={ly + 3} textAnchor="middle" fontSize="11" fill="rgba(255,255,255,0.85)">{e.label}</text></g>)}
               </g>
             );
           })}
@@ -59,13 +59,14 @@ export function BlueprintDiagram({ bp }: { bp: Blueprint }) {
               <g key={n.id} transform={`translate(${p.x} ${p.y})`} onClick={() => setSel(on ? null : n.id)} className="cursor-pointer bp-node" tabIndex={0} role="button" aria-label={`${n.label}. ${n.detail ?? ""}`} onKeyDown={(ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); setSel(on ? null : n.id); } }}>
                 <title>{n.detail ?? n.label}</title>
                 <rect width={W} height={H} rx="12" fill={isAi ? "url(#bp-ai)" : "rgba(255,255,255,0.07)"} stroke={isMem ? "var(--amber)" : isHuman ? "#ff8a7a" : on ? "var(--amber)" : "rgba(255,255,255,0.22)"} strokeWidth={on || isMem ? 2 : 1.2} strokeDasharray={isMem ? "5 4" : undefined} />
-                {lines.map((t, i) => <text key={i} x={W / 2} y={(lines.length === 1 ? H / 2 + 4 : H / 2 - 4 + i * 16)} textAnchor="middle" fontSize="13" fontWeight="600" fill={isAi ? "#06222A" : "#fff"}>{t}</text>)}
-                {isMem && <text x={W - 10} y="14" textAnchor="end" fontSize="9" fill="var(--amber)" fontWeight="700">MEMORY</text>}
+                {lines.map((t, i) => <text key={i} x={W / 2} y={(lines.length === 1 ? H / 2 + 4 : H / 2 - 4 + i * 16)} textAnchor="middle" fontSize="14" fontWeight="600" fill={isAi ? "#06222A" : "#fff"}>{t}</text>)}
+                {isMem && <text x={W - 4} y="-6" textAnchor="end" fontSize="10" fill="var(--amber)" fontWeight="700" letterSpacing="0.5">MEMORY</text>}
               </g>
             );
           })}
         </svg>
       </div>
+      <p className="mt-2 text-sm text-night-meta md:hidden">Swipe sideways to see the whole diagram.</p>
       <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-night-meta">{kinds.map((k) => <li key={k}>{KIND_LABEL[k]}</li>)}</ul>
       <p className="mt-2 min-h-6 text-sm text-muted-foreground" aria-live="polite">{selected ? <><strong className="text-foreground">{selected.label}:</strong> {selected.detail}</> : "Tap any box to see what it does."}</p>
     </div>
@@ -76,7 +77,7 @@ function Card({ title, children }: { title: string; children: ReactNode }) {
   return <div className="rounded-card border border-border bg-card p-5"><h3 className="text-lg">{title}</h3><div className="mt-2 text-[0.97rem] leading-relaxed text-muted-foreground">{children}</div></div>;
 }
 
-export function BlueprintReport({ bp, title, actions }: { bp: Blueprint; title?: string; actions?: ReactNode }) {
+export function BlueprintReport({ bp, title, actions }: { bp: Blueprint; title?: string | undefined; actions?: ReactNode }) {
   const m = bp.memory;
   const mem: [string, string | undefined][] = [["Remembered during a conversation", m.short_term], ["Remembered between visits", m.long_term], ["Privacy", m.privacy], ["How long it is kept (to confirm)", m.retention]];
   return (

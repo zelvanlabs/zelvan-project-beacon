@@ -11,7 +11,9 @@ function move<T>(arr: T[], i: number, d: -1 | 1): T[] {
   const j = i + d;
   if (j < 0 || j >= arr.length) return arr;
   const next = [...arr];
-  [next[i], next[j]] = [next[j], next[i]];
+  const a = next[i] as T;
+  next[i] = next[j] as T;
+  next[j] = a;
   return next;
 }
 

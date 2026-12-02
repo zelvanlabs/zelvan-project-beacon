@@ -214,8 +214,8 @@ export function BrainstormChat({ embedded = false }: { embedded?: boolean }) {
           ))}
         </div>
 
-        <div className="mt-6 grid gap-6 lg:grid-cols-12">
-          <div className={"lg:col-span-7 " + (tab === "chat" ? "" : "hidden lg:block")}>
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className={"min-w-0 lg:col-span-7 " + (tab === "chat" ? "" : "hidden lg:block")}>
             <div
               onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
               onDragLeave={() => setDrag(false)}
@@ -301,7 +301,7 @@ export function BrainstormChat({ embedded = false }: { embedded?: boolean }) {
                   id="bs-input" rows={1} value={input} onChange={(e) => setInput(e.target.value)} disabled={gate && !user}
                   onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(); } }}
                   onPaste={(e) => { const f = Array.from(e.clipboardData.files); if (f.length) { e.preventDefault(); addFiles(f); } }}
-                  placeholder="Describe your idea, paste a link, or attach a file"
+                  placeholder="Describe your idea"
                   className="max-h-36 min-h-11 flex-1 resize-none rounded-lg border border-input bg-card px-3 py-2.5 text-foreground placeholder:text-night-meta focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50"
                 />
                 <Button type="submit" disabled={!canSend || (gate && !user)} aria-label="Send" className="size-11 shrink-0 rounded-lg p-0"><Send className="size-5" /></Button>
@@ -311,7 +311,7 @@ export function BrainstormChat({ embedded = false }: { embedded?: boolean }) {
             <p className="mt-3 text-sm text-night-meta">Zel is an AI assistant and can make mistakes. It will not give prices or promise timelines; our team confirms those on a free call.</p>
           </div>
 
-          <div className={"lg:col-span-5 " + (tab === "plan" ? "" : "hidden lg:block")}>
+          <div className={"min-w-0 lg:col-span-5 " + (tab === "plan" ? "" : "hidden lg:block")}>
             <div className="lg:sticky lg:top-6">
               {hasPlan(plan) && sessionId && !sent && (
                 <Button type="button" onClick={() => void startBlueprint()} variant={review ? "default" : "outline"} className={"mb-3 w-full rounded-lg font-semibold " + (review ? "btn-shine" : "")}>Looks right? Build my blueprint</Button>

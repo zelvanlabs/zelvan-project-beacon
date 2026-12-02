@@ -36,11 +36,11 @@ export function AuthCard({ mode }: { mode: "login" | "register" }) {
     setBusy(true); setNotice("");
     try {
       if (reg) {
-        const { data, error } = await supabase.auth.signUp({ email: email.trim(), password, options: { emailRedirectTo: `${window.location.origin}/app`, data: { full_name: name.trim() }, captchaToken: captcha || undefined } });
+        const { data, error } = await supabase.auth.signUp({ email: email.trim(), password, options: { emailRedirectTo: `${window.location.origin}/app`, data: { full_name: name.trim() }, ...(captcha ? { captchaToken: captcha } : {}) } });
         if (error) throw error;
         if (!data.session) setNotice("Check your email and click the confirmation link to finish creating your account.");
       } else {
-        const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password, options: { captchaToken: captcha || undefined } });
+        const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password, options: { ...(captcha ? { captchaToken: captcha } : {}) } });
         if (error) throw error;
       }
     } catch (err) {
@@ -51,7 +51,7 @@ export function AuthCard({ mode }: { mode: "login" | "register" }) {
   async function reset() {
     if (!email.trim()) { toast.error("Type your email first, then press Forgot password."); return; }
     if (captchaEnabled && !captcha) { toast.error("Please complete the check first."); return; }
-    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/reset-password`, captchaToken: captcha || undefined });
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/reset-password`, ...(captcha ? { captchaToken: captcha } : {}) });
     setCKey((k) => k + 1);
     if (error) toast.error(error.message); else setNotice("If that email has an account, a reset link is on its way.");
   }

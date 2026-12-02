@@ -16,9 +16,9 @@ export const Route = createFileRoute("/admin/content")({ component: Page });
 
 function Page() {
   const q = useQuery({ ...siteContentQuery, staleTime: 0 });
-  const [key, setKey] = useState(groups[0].key);
+  const [key, setKey] = useState(groups[0]?.key ?? "");
   const sections = useMemo(() => [...new Set(groups.map((g) => g.section))], []);
-  const group = groups.find((g) => g.key === key)!;
+  const group = groups.find((g) => g.key === key) ?? groups[0]!;
 
   return (
     <div className="max-w-5xl">

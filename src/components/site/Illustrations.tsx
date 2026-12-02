@@ -87,6 +87,11 @@ export function ReceptionistArt() {
 
 export const serviceArt = [ChatbotArt, WebsiteArt, AppArt, ReceptionistArt];
 
+export function ServiceArt({ index }: { index: number }) {
+  const A = serviceArt[index % serviceArt.length] ?? ChatbotArt;
+  return <A />;
+}
+
 export function ArtCard({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={"art-card relative aspect-[5/3] overflow-hidden rounded-card border border-border bg-card/60 " + className}>{children}</div>;
 }

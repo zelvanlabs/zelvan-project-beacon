@@ -14,4 +14,4 @@ export function useAuthUser(): User | null | undefined {
 }
 
 export const displayName = (u: User) =>
-  (u.user_metadata?.full_name as string | undefined) || (u.user_metadata?.name as string | undefined) || u.email?.split("@")[0] || "there";
+  (u.user_metadata?.['full_name'] as string | undefined) || (u.user_metadata?.['name'] as string | undefined) || u.email?.split("@")[0] || "there";

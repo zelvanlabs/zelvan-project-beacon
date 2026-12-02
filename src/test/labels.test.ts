@@ -21,7 +21,7 @@ describe("validateLead", () => {
 
 describe("leadsToCsv", () => {
   it("quotes cells with commas", () => {
-    const csv = leadsToCsv([{ id: "1", created_at: "d", updated_at: "d", name: "A, B", email: "e", company: null, service: "website", budget: null, message: "m", status: "new", notes: null }]);
+    const csv = leadsToCsv([{ id: "1", created_at: "d", updated_at: "d", name: "A, B", email: "e", company: null, service: "website", budget: null, message: "m", status: "new", notes: null, source: "form", phone: null, preferred_times: null, plan: null, session_id: null }]);
     expect(csv.split("\n")[1]).toBe('d,"A, B",e,,website,,new,m,');
   });
 });

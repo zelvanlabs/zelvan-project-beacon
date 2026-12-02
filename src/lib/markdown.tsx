@@ -19,11 +19,11 @@ function inline(text: string, keyBase: string): ReactNode[] {
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(text.slice(last, m.index));
     const key = `${keyBase}-${i++}`;
-    if (m[1].startsWith("![")) {
-      const src = safeUrl(m[3], false);
-      out.push(src ? <img key={key} src={src} alt={m[2]} loading="lazy" className="my-6 w-full rounded-card border border-border" /> : m[0]);
+    if ((m[1] ?? "").startsWith("![")) {
+      const src = safeUrl(m[3] ?? "", false);
+      out.push(src ? <img key={key} src={src} alt={m[2] ?? ""} loading="lazy" className="my-6 w-full rounded-card border border-border" /> : m[0]);
     } else if (m[4] !== undefined) {
-      const href = safeUrl(m[5]);
+      const href = safeUrl(m[5] ?? "");
       out.push(
         href ? (
           <a key={key} href={href} className="text-amber underline underline-offset-4" {...(/^https?:/i.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
@@ -52,28 +52,28 @@ export function Markdown({ source, className = "" }: { source: string; className
   let i = 0;
   let k = 0;
   while (i < lines.length) {
-    const line = lines[i];
+    const line = lines[i] ?? "";
     if (!line.trim()) { i++; continue; }
     if (line.startsWith("```")) {
       const buf: string[] = [];
       i++;
-      while (i < lines.length && !lines[i].startsWith("```")) buf.push(lines[i++]);
+      while (i < lines.length && !(lines[i] ?? "").startsWith("```")) buf.push(lines[i++] ?? "");
       i++;
       blocks.push(<pre key={k++} className="my-6 overflow-x-auto rounded-lg border border-border bg-muted p-4 text-sm text-foreground"><code>{buf.join("\n")}</code></pre>);
       continue;
     }
     const h = /^(#{1,4})\s+(.*)$/.exec(line);
     if (h) {
-      const level = h[1].length;
+      const level = (h[1] ?? "").length;
       const cls = level <= 2 ? "!mt-12 text-2xl text-foreground md:text-3xl" : "!mt-8 text-xl text-foreground md:text-2xl";
       const Tag = (level <= 2 ? "h2" : "h3") as "h2" | "h3";
-      blocks.push(<Tag key={k++} className={cls}>{inline(h[2], `h${k}`)}</Tag>);
+      blocks.push(<Tag key={k++} className={cls}>{inline(h[2] ?? "", `h${k}`)}</Tag>);
       i++;
       continue;
     }
     if (/^\s*[-*]\s+/.test(line)) {
       const items: string[] = [];
-      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) items.push(lines[i++].replace(/^\s*[-*]\s+/, ""));
+      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i] ?? "")) items.push((lines[i++] ?? "").replace(/^\s*[-*]\s+/, ""));
       blocks.push(
         <ul key={k++} className="space-y-3">
           {items.map((t, j) => (
@@ -88,7 +88,7 @@ export function Markdown({ source, className = "" }: { source: string; className
     }
     if (/^\s*\d+\.\s+/.test(line)) {
       const items: string[] = [];
-      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) items.push(lines[i++].replace(/^\s*\d+\.\s+/, ""));
+      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i] ?? "")) items.push((lines[i++] ?? "").replace(/^\s*\d+\.\s+/, ""));
       blocks.push(
         <ol key={k++} className="list-decimal space-y-3 pl-6 marker:text-amber">
           {items.map((t, j) => <li key={j}>{inline(t, `o${k}-${j}`)}</li>)}
@@ -98,12 +98,12 @@ export function Markdown({ source, className = "" }: { source: string; className
     }
     if (line.startsWith(">")) {
       const buf: string[] = [];
-      while (i < lines.length && lines[i].startsWith(">")) buf.push(lines[i++].replace(/^>\s?/, ""));
+      while (i < lines.length && (lines[i] ?? "").startsWith(">")) buf.push((lines[i++] ?? "").replace(/^>\s?/, ""));
       blocks.push(<blockquote key={k++} className="border-l-2 border-amber pl-5 italic text-foreground">{inline(buf.join(" "), `q${k}`)}</blockquote>);
       continue;
     }
     const buf: string[] = [];
-    while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|```|>|\s*[-*]\s+|\s*\d+\.\s+)/.test(lines[i])) buf.push(lines[i++]);
+    while (i < lines.length && (lines[i] ?? "").trim() && !/^(#{1,4}\s|```|>|\s*[-*]\s+|\s*\d+\.\s+)/.test(lines[i] ?? "")) buf.push(lines[i++] ?? "");
     blocks.push(<p key={k++}>{inline(buf.join(" "), `p${k}`)}</p>);
   }
   return <div className={"space-y-6 text-[1.125rem] leading-relaxed text-muted-foreground " + className}>{blocks}</div>;

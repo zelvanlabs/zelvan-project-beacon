@@ -80,7 +80,7 @@ function Index() {
       <Preloader />
       <div className="relative isolate overflow-x-clip">
         <div className="grid-floor" aria-hidden="true" />
-        <HorizonSun className="-z-10 right-[-34rem] top-[44rem] w-[56rem] md:right-[-20rem] md:top-[11rem] lg:right-[-15rem]" />
+        <HorizonSun className="-z-10 hidden md:block md:right-[-20rem] md:top-[11rem] md:w-[56rem] lg:right-[-15rem]" />
         <section id="top" aria-labelledby="hero-h" className="mx-auto grid max-w-7xl gap-14 px-5 pb-16 pt-16 md:grid-cols-12 md:px-8 md:pb-24 md:pt-24">
           <div className="md:col-span-7">
             <p className="rise-in text-[1.05rem] font-semibold text-amber" style={rise(0)}>{hero.eyebrow}</p>

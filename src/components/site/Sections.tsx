@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Logo, Wordmark } from "@/components/Logo";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useContent } from "@/lib/content";
-import { ArtCard, serviceArt } from "@/components/site/Illustrations";
+import { ArtCard, ServiceArt } from "@/components/site/Illustrations";
 
 const serviceLinks = ["/chatbots", "/websites", "/apps"] as const;
 
@@ -42,7 +42,7 @@ export function Services() {
             className="group spot reveal rounded-card border border-border bg-card p-6 backdrop-blur-md transition-[border-color,translate] duration-300 hover:-translate-y-1 hover:border-border-hi md:p-7"
             style={stagger(i)}
           >
-            <ArtCard>{(() => { const A = serviceArt[i % serviceArt.length]; return <A />; })()}</ArtCard>
+            <ArtCard><ServiceArt index={i} /></ArtCard>
             <p className="mt-6 text-sm font-semibold text-amber" aria-hidden="true">{String(i + 1).padStart(2, "0")}</p>
             <h3 className="mt-3 text-3xl">{s.name}</h3>
             <p className="mt-3 text-muted-foreground">{s.desc}</p>

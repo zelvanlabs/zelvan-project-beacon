@@ -24,7 +24,8 @@ describe("weeklyBuckets", () => {
 
 const lead = (p: Partial<Lead>): Lead => ({
   id: "x", created_at: "2026-01-01T00:00:00Z", updated_at: "", name: "A", email: "a@x.co",
-  company: null, service: "website", budget: null, message: "m", status: "new", notes: null, ...p,
+  company: null, service: "website", budget: null, message: "m", status: "new", notes: null,
+  source: "form", phone: null, preferred_times: null, plan: null, session_id: null, ...p,
 });
 
 describe("filterLeads", () => {
