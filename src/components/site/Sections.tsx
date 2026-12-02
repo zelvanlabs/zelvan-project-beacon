@@ -138,6 +138,7 @@ export function Footer() {
           <nav aria-label="Services" className="md:col-span-3 md:col-start-7">
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-night-meta">Services</p>
             <ul className={col + " mt-5"}>
+              <li><Link to="/services" className={a}>All services</Link></li>
               <li><Link to="/chatbots" className={a}>Chatbots</Link></li>
               <li><Link to="/websites" className={a}>Websites</Link></li>
               <li><Link to="/apps" className={a}>Web apps</Link></li>

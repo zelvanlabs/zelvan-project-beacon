@@ -24,7 +24,7 @@ export function Header() {
   const user = useAuthUser();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const is = (to: string) => path === to || path.startsWith(to + "/");
-  const servicesOn = serviceLinks.some((l) => is(l.to));
+  const servicesOn = is("/services") || serviceLinks.some((l) => is(l.to));
   const base = "relative py-1 text-[0.95rem] transition-colors ";
   const underline = (on: boolean) => (
     <span
@@ -68,6 +68,9 @@ export function Header() {
                       </li>
                     );
                   })}
+                  <li className="mt-1 border-t border-border px-4 pb-2 pt-3">
+                    <Link to="/services" className="group/a inline-flex items-center gap-2 text-sm font-semibold text-amber hover:underline underline-offset-4">See all services<span aria-hidden="true" className="transition-transform group-hover/a:translate-x-1">&rarr;</span></Link>
+                  </li>
                 </ul>
               </div>
             </div>
@@ -109,7 +112,7 @@ export function Header() {
       {open && (
         <nav id="mobile-nav" aria-label="Mobile" className="max-h-[calc(100vh-5rem)] overflow-y-auto border-b border-border bg-background/95 px-5 pb-6 backdrop-blur-md md:hidden">
           <ul>
-            {[...serviceLinks, ...links].map((l) => (
+            {[{ to: "/services", label: "All services" } as const, ...serviceLinks, ...links].map((l) => (
               <li key={l.to} className="border-b border-border">
                 <Link to={l.to} onClick={() => setOpen(false)} className="block py-4 text-2xl font-bold tracking-tight">
                   {l.label}

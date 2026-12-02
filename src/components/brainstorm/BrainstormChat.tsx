@@ -159,11 +159,11 @@ export function BrainstormChat({ embedded = false }: { embedded?: boolean }) {
 
   async function startBlueprint() {
     if (!sessionId || stage === "building") return;
-    setStage("building");
+    setBlueprint(null); setStage("building");
     const t0 = Date.now();
     try {
       const bp = await buildBlueprint(sessionId, true);
-      await new Promise((r) => setTimeout(r, Math.max(0, 6500 - (Date.now() - t0))));
+      await new Promise((r) => setTimeout(r, Math.max(0, 2500 - (Date.now() - t0))));
       setBlueprint(bp); setStage("report"); window.scrollTo({ top: 0 });
     } catch (e) {
       setStage("chat"); toast.error(e instanceof Error ? e.message : "Could not build the blueprint right now.");
@@ -324,10 +324,9 @@ export function BrainstormChat({ embedded = false }: { embedded?: boolean }) {
   );
   const wrap = embedded ? "px-5 py-8 md:px-8" : "mx-auto max-w-5xl px-5 pb-20 pt-10 md:px-8 md:pt-14";
   const body =
-    stage === "building" ? <BuildingScreen /> :
-    stage === "report" && blueprint ? (
-      <section className={wrap}>
-        <BlueprintReport bp={blueprint} title={plan?.title} actions={
+    stage === "building" || (stage === "report" && blueprint) ? (
+      <section className={embedded ? wrap : wrap.replace("max-w-5xl", "max-w-6xl")}>
+        <BlueprintReport bp={blueprint} live title={plan?.title} actions={
           <div className="space-y-4">
             {sent ? (
               <p className="rounded-card border border-border-hi px-5 py-4">Sent to our team. A person will reply within one business day.</p>
@@ -387,24 +386,5 @@ function ContactCard({ sessionId, email, onDone }: { sessionId: string; email: s
       {err && <p role="alert" className="mt-3 text-sm text-destructive">{err}</p>}
       <Button type="submit" disabled={busy} className="mt-4 rounded-lg font-semibold">{busy ? "Sending..." : "Send to our team"}</Button>
     </form>
-  );
-}
-
-const BUILD_STEPS = ["Reading everything you told Zel", "Turning your thinking into a prototype", "Mapping how people will use it", "Designing what it remembers and what it forgets", "Drawing your diagram"];
-function BuildingScreen() {
-  const [i, setI] = useState(0);
-  useEffect(() => { const t = setInterval(() => setI((x) => Math.min(x + 1, BUILD_STEPS.length - 1)), 1400); return () => clearInterval(t); }, []);
-  return (
-    <section className="relative isolate grid min-h-[70vh] place-items-center overflow-hidden px-5 py-16 text-center" aria-live="polite">
-      <div className="glow-pool pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[28rem] w-[44rem] -translate-x-1/2 -translate-y-1/2 opacity-70" aria-hidden="true" />
-      {[12, 28, 46, 63, 78, 90].map((l, k) => <span key={k} aria-hidden="true" className="twinkle absolute size-1 rounded-full bg-amber" style={{ left: `${l}%`, top: `${15 + ((k * 37) % 60)}%`, animationDelay: `${k * 0.6}s` }} />)}
-      <div>
-        <div className="mx-auto grid size-20 place-items-center rounded-full border border-amber/60"><span className="pulse-dot size-4 rounded-full bg-amber" /></div>
-        <h1 className="mt-8 text-3xl md:text-4xl">Building your blueprint</h1>
-        <p key={i} className="rise-in mt-4 min-h-7 text-lg text-muted-foreground">{BUILD_STEPS[i]}...</p>
-        <div className="pre-bar mx-auto mt-8"><span style={{ animationDuration: "7s" }} /></div>
-        <p className="mt-6 text-sm text-night-meta">This takes a few seconds. Please stay on this page.</p>
-      </div>
-    </section>
   );
 }
