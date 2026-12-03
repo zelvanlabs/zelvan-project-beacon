@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { Link } from "@tanstack/react-router";
 
-const COLORS = ["#7FD6C8", "#F5B54A", "#FF8A7A", "#F4EFE6", "#9DB8FF"];
+const COLORS = ["#8CC3A4", "#F2A93B", "#E2866A", "#F4EFE6", "#E6CFA0"];
 const QUOTES = [
   "Every great product starts as a plan someone cared enough to write down.",
   "The best time to start building was yesterday. The next best time is now.",
@@ -33,12 +33,12 @@ export function SentScreen({ name, onClose }: { name: string; onClose: () => voi
         <div className="relative grid size-40 place-items-center">
           {[0, 1, 2].map((r) => <span key={r} className="sent-ring" style={{ animationDelay: `${0.2 + r * 0.55}s` }} aria-hidden="true" />)}
           <svg viewBox="0 0 80 80" className="sent-badge size-28" aria-hidden="true">
-            <defs><linearGradient id="sent-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#7FD6C8" /><stop offset="1" stopColor="#F5B54A" /></linearGradient></defs>
-            <circle cx="40" cy="40" r="36" fill="rgba(127,214,200,.12)" stroke="url(#sent-g)" strokeWidth="3" />
-            <path className="sent-check" pathLength={1} d="M24 41l11 11 21-24" fill="none" stroke="url(#sent-g)" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
+            
+            <circle cx="40" cy="40" r="36" fill="rgba(242,169,59,.12)" stroke="#F2A93B" strokeWidth="3" />
+            <path className="sent-check" pathLength={1} d="M24 41l11 11 21-24" fill="none" stroke="#F2A93B" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </div>
-        <p className="sent-line mt-6 text-sm font-semibold uppercase tracking-[0.22em] text-[#7FD6C8]" style={{ animationDelay: "0.9s" }}>Sent to our team</p>
+        <p className="sent-line mt-6 text-sm font-semibold uppercase tracking-[0.22em] text-[#8CC3A4]" style={{ animationDelay: "0.9s" }}>Sent to our team</p>
         <h2 className="sent-line mt-3 text-4xl leading-tight md:text-5xl" style={{ animationDelay: "1.15s" }}>
           {name ? <>Thank you, {name}.</> : <>Thank you.</>}<br />
           <span className="sent-grad">Your project is underway.</span>
@@ -46,7 +46,7 @@ export function SentScreen({ name, onClose }: { name: string; onClose: () => voi
         <p className="sent-line mt-5 max-w-md text-base text-muted-foreground md:text-lg" style={{ animationDelay: "1.5s" }}>
           Our team has your plan and blueprint and is already looking at how to build it. A real person will contact you within one business day.
         </p>
-        <blockquote className="sent-line mt-8 border-l-2 border-[#F5B54A] pl-4 text-left text-base italic text-foreground/90" style={{ animationDelay: "1.9s" }}>
+        <blockquote className="sent-line mt-8 border-l-2 border-[#F2A93B] pl-4 text-left text-base italic text-foreground/90" style={{ animationDelay: "1.9s" }}>
           “{quote}”
         </blockquote>
         <div className="sent-line mt-9 flex flex-wrap justify-center gap-3" style={{ animationDelay: "2.3s" }}>

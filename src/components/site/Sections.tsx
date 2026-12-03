@@ -40,10 +40,10 @@ export function Services() {
             key={s.name}
             onPointerMove={track}
             className="group spot reveal rounded-card border border-border bg-card p-6 backdrop-blur-md transition-[border-color,translate] duration-300 hover:-translate-y-1 hover:border-border-hi md:p-7"
-            style={stagger(i)}
+            style={{ ...stagger(i), borderTop: `3px solid ${["var(--sage)", "var(--amber)", "var(--clay)", "var(--sand)"][i % 4]}` }}
           >
             <ArtCard><ServiceArt index={i} /></ArtCard>
-            <p className="mt-6 text-sm font-semibold text-amber" aria-hidden="true">{String(i + 1).padStart(2, "0")}</p>
+            <p className="mt-6 flex items-center gap-3 text-sm font-semibold" style={{ color: ["var(--sage)", "var(--amber)", "var(--clay)", "var(--sand)"][i % 4] }} aria-hidden="true">{String(i + 1).padStart(2, "0")}<span className="h-px w-10 bg-current opacity-60" /></p>
             <h3 className="mt-3 text-3xl">{s.name}</h3>
             <p className="mt-3 text-muted-foreground">{s.desc}</p>
             <p className="mt-5 text-[0.95rem] text-night-meta">Typical deliverables: {s.items}.</p>

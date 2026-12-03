@@ -140,6 +140,10 @@
   --night-meta: oklch(0.627 0.036 203.4);
   --border-hi: oklch(0.407 0.045 212.8);
   --horizon-coral: oklch(0.586 0.149 34.9);
+  /* supporting colours: earthy and muted, used sparingly next to amber */
+  --sage: #8CC3A4;
+  --clay: #E2866A;
+  --sand: #E6CFA0;
   /* status tints */
   --status-new: oklch(0.88 0.08 75);
   --status-progress: oklch(0.88 0.03 205);
@@ -472,12 +476,12 @@ html.night-root body {
 
 /* ── "Sent to our team" celebration ───────────────────────────────────────── */
 .sent-screen { background: radial-gradient(120% 90% at 50% 0%, oklch(0.3 0.05 215) 0%, oklch(0.2 0.035 222) 55%, oklch(0.15 0.03 225) 100%); color: var(--foreground); animation: sent-in .6s ease both; }
-.sent-aurora { position: absolute; inset: -20%; background: conic-gradient(from 0deg at 50% 45%, rgba(127,214,200,.18), rgba(245,181,74,.16), rgba(255,138,122,.14), rgba(157,184,255,.14), rgba(127,214,200,.18)); filter: blur(70px); animation: sent-spin 28s linear infinite; }
-.sent-badge { animation: sent-pop .8s cubic-bezier(.2,1.4,.4,1) .15s both; filter: drop-shadow(0 0 22px rgba(127,214,200,.45)); }
+.sent-aurora { position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 38%, rgba(242,169,59,.10), transparent 70%); }
+.sent-badge { animation: sent-pop .8s cubic-bezier(.2,1.4,.4,1) .15s both; }
 .sent-check { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sent-draw .7s ease-out .65s forwards; }
-.sent-ring { position: absolute; inset: 0; border-radius: 999px; border: 1.5px solid rgba(127,214,200,.55); opacity: 0; animation: sent-ring 2.6s ease-out infinite; }
+.sent-ring { position: absolute; inset: 0; border-radius: 999px; border: 1.5px solid rgba(140,195,164,.55); opacity: 0; animation: sent-ring 2.6s ease-out infinite; }
 .sent-line { opacity: 0; animation: sent-rise .8s cubic-bezier(.2,.8,.2,1) both; }
-.sent-grad { background: linear-gradient(90deg, #7FD6C8, #F5B54A 55%, #FF8A7A); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sent-grad { color: #F2A93B; }
 .sent-bit { position: absolute; top: -24px; opacity: 0; animation-name: sent-fall; animation-timing-function: linear; animation-iteration-count: infinite; }
 @keyframes sent-in { from { opacity: 0 } to { opacity: 1 } }
 @keyframes sent-spin { to { transform: rotate(360deg) } }

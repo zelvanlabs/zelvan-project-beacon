@@ -51,7 +51,7 @@ export function SendToTeam({ sessionId, fallbackEmail, onDone }: { sessionId: st
   if (step === "confirm") {
     return (
       <div className="rise-in overflow-hidden rounded-card border border-amber/60 bg-card">
-        <div className="h-1 bg-gradient-to-r from-[#7FD6C8] via-amber to-[#FF8A7A]" />
+        <div className="flex h-1" aria-hidden="true"><span className="flex-1 bg-[#8CC3A4]" /><span className="flex-1 bg-amber" /><span className="flex-1 bg-[#E2866A]" /></div>
         <div className="p-5">
           <h2 className="text-xl">Is your information on your profile correct?</h2>
           <p className="mt-1 text-sm text-muted-foreground">Our team will use these details to reply to you.</p>
@@ -72,7 +72,7 @@ export function SendToTeam({ sessionId, fallbackEmail, onDone }: { sessionId: st
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF((x) => ({ ...x, [k]: e.target.value }));
   return (
     <form onSubmit={(e: FormEvent) => { e.preventDefault(); void send(f.name, f.phone, f.message); }} noValidate className="rise-in overflow-hidden rounded-card border border-amber/60 bg-card">
-      <div className="h-1 bg-gradient-to-r from-[#7FD6C8] via-amber to-[#FF8A7A]" />
+      <div className="flex h-1" aria-hidden="true"><span className="flex-1 bg-[#8CC3A4]" /><span className="flex-1 bg-amber" /><span className="flex-1 bg-[#E2866A]" /></div>
       <div className="p-5">
         <h2 className="text-xl">Your details</h2>
         <p className="mt-1 text-sm text-muted-foreground">We will reply to <span className="break-all text-foreground">{p.email}</span>.</p>

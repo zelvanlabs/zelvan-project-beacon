@@ -6,8 +6,8 @@ import { Glyph, NODE_H as H, NODE_W as W, SHAPES } from "@/components/brainstorm
 
 const GX = 70, GY = 26, PAD = 28;
 // --verdigris is a dark teal and --coral is not defined, so the diagram uses its own readable colours.
-const ACCENTS = ["#7FD6C8", "#F5B54A", "#FF8A7A", "#9DB8FF"];
-const TEAL = "#7FD6C8", CORAL = "#FF8A7A";
+const ACCENTS = ["#8CC3A4", "#F2A93B", "#E2866A", "#E6CFA0"];
+const TEAL = "#8CC3A4", CORAL = "#E2866A";
 const KIND_COLOR: Record<Kind, string> = { channel: TEAL, ai: "var(--amber)", tool: "var(--chalk)", data: TEAL, memory: "var(--amber)", human: CORAL };
 const NODE_MS = 540, EDGE_MS = 480;
 
@@ -72,7 +72,7 @@ function Defs() {
   return (
     <defs>
       <marker id="bp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--amber)" /></marker>
-      <linearGradient id="bp-ai" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--amber)" /><stop offset="1" stopColor="#FF8A5B" /></linearGradient>
+      <linearGradient id="bp-ai" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--amber)" /><stop offset="1" stopColor="#D9703F" /></linearGradient>
     </defs>
   );
 }
@@ -125,7 +125,7 @@ function NodeView({ n, p, selected, dim, pop, onSelect }: { n: BlueprintNode; p:
   );
 }
 
-const FALLBACK: Record<string, string> = { "--amber": "#F5A524", "--chalk": "#E8EFEA", "--verdigris": "#4FB3A5", "--coral": "#FF8A7A" };
+const FALLBACK: Record<string, string> = { "--amber": "#F5A524", "--chalk": "#E8EFEA", "--verdigris": "#4FB3A5", "--coral": "#E2866A" };
 
 async function saveImage(svg: SVGSVGElement, w: number, h: number) {
   const cs = getComputedStyle(svg);
