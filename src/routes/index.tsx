@@ -6,6 +6,8 @@ import { MoreLink } from "@/components/site/Blocks";
 import { ChatDemo } from "@/components/site/ChatDemo";
 import { HorizonSun } from "@/components/site/HorizonSun";
 import { Services, Process, Faq } from "@/components/site/Sections";
+import { ClinicScene } from "@/components/site/ClinicScene";
+import { CalendarCheck, Clock, UserRound } from "lucide-react";
 import { Preloader } from "@/components/site/Preloader";
 import { Ticker } from "@/components/site/Ticker";
 import { Work } from "@/components/site/Work";
@@ -96,9 +98,9 @@ function Index() {
             </div>
           </div>
           <div className="relative md:col-span-5 md:pt-10">
-            <span className="float-chip absolute -left-6 top-2 z-10 hidden rounded-full border border-border-hi bg-background/80 px-3 py-1.5 text-sm backdrop-blur md:block">Answers 24/7</span>
-            <span className="float-chip absolute -right-3 top-1/2 z-10 hidden rounded-full border border-amber/60 bg-background/80 px-3 py-1.5 text-sm text-amber backdrop-blur md:block" style={{ animationDelay: "-1.5s" }}>Books appointments</span>
-            <span className="float-chip absolute -bottom-3 left-8 z-10 hidden rounded-full border border-border-hi bg-background/80 px-3 py-1.5 text-sm backdrop-blur md:block" style={{ animationDelay: "-3s" }}>Hands over to a person</span>
+            <span title="Answers 24/7" role="img" aria-label="Answers 24/7" className="float-chip absolute -left-5 top-2 z-10 hidden size-12 place-items-center rounded-2xl bg-[#8EEBDD] text-[#0b2229] shadow-lg md:grid"><Clock className="size-6" aria-hidden="true" /></span>
+            <span title="Books appointments" role="img" aria-label="Books appointments" className="float-chip absolute -right-4 top-1/2 z-10 hidden size-12 place-items-center rounded-2xl bg-amber text-[#0b2229] shadow-lg md:grid" style={{ animationDelay: "-1.5s" }}><CalendarCheck className="size-6" aria-hidden="true" /></span>
+            <span title="Hands over to a person" role="img" aria-label="Hands over to a person" className="float-chip absolute -bottom-4 left-8 z-10 hidden size-12 place-items-center rounded-2xl bg-[#FF7A59] text-[#0b2229] shadow-lg md:grid" style={{ animationDelay: "-3s" }}><UserRound className="size-6" aria-hidden="true" /></span>
             <ChatDemo />
           </div>
         </section>
@@ -108,13 +110,14 @@ function Index() {
       </div>
       <section aria-labelledby="receptionist-h" className="hairline">
         <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
-          <div className="spot reveal grid gap-8 rounded-chat border border-border bg-card p-8 shadow-chat backdrop-blur-md md:grid-cols-12 md:p-12">
-            <div className="md:col-span-7">
+          <div className="spot reveal grid items-center gap-10 overflow-hidden rounded-chat border border-border bg-card p-8 shadow-chat backdrop-blur-md md:grid-cols-12 md:p-12">
+            <div className="md:col-span-6">
               <p className="text-sm font-semibold uppercase tracking-[0.16em] text-amber">{rec.eyebrow}</p>
               <h2 id="receptionist-h" className="mt-4 text-3xl md:text-5xl">{rec.title}</h2>
               <p className="mt-5 max-w-[52ch] text-lg text-muted-foreground">{rec.text}</p>
               <p className="mt-8"><MoreLink to="/ai-receptionist">{rec.cta}</MoreLink></p>
             </div>
+            <div className="md:col-span-6"><div className="mx-auto aspect-[9/7] w-full max-w-xl"><ClinicScene /></div></div>
           </div>
         </div>
       </section>
