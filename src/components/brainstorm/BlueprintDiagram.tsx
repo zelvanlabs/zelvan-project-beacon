@@ -6,6 +6,7 @@ import { Glyph, NODE_H as H, NODE_W as W, SHAPES } from "@/components/brainstorm
 
 const GX = 70, GY = 26, PAD = 28;
 // --verdigris is a dark teal and --coral is not defined, so the diagram uses its own readable colours.
+const ACCENTS = ["#7FD6C8", "#F5B54A", "#FF8A7A", "#9DB8FF"];
 const TEAL = "#7FD6C8", CORAL = "#FF8A7A";
 const KIND_COLOR: Record<Kind, string> = { channel: TEAL, ai: "var(--amber)", tool: "var(--chalk)", data: TEAL, memory: "var(--amber)", human: CORAL };
 const NODE_MS = 540, EDGE_MS = 480;
@@ -303,7 +304,8 @@ export function BlueprintGhost() {
 }
 
 function Card({ title, children }: { title: string; children: ReactNode }) {
-  return <div className="rounded-card border border-border bg-card p-5"><h3 className="text-lg">{title}</h3><div className="mt-2 text-[0.97rem] leading-relaxed text-muted-foreground">{children}</div></div>;
+  const accent = ACCENTS[[...title].reduce((a, c) => a + c.charCodeAt(0), 0) % ACCENTS.length]!;
+  return <div className="overflow-hidden rounded-card border border-border bg-card" style={{ borderTop: `3px solid ${accent}` }}><div className="p-5"><h3 className="text-lg" style={{ color: accent }}>{title}</h3><div className="mt-2 text-[0.97rem] leading-relaxed text-muted-foreground">{children}</div></div></div>;
 }
 
 export function BlueprintReport({ bp, title, actions, live = false }: { bp: Blueprint | null; title?: string | undefined; actions?: ReactNode; live?: boolean }) {
@@ -336,7 +338,7 @@ export function BlueprintReport({ bp, title, actions, live = false }: { bp: Blue
         <div className="rise-in space-y-10">
       {bp.journey.length > 0 && (
         <section aria-labelledby="bp-j"><h2 id="bp-j" className="mb-4 text-2xl">What your customer experiences</h2>
-          <ol className="grid gap-3 md:grid-cols-2">{bp.journey.map((s, i) => <li key={i} className="flex gap-3 rounded-card border border-border bg-card p-4"><span className="grid size-7 shrink-0 place-items-center rounded-full border border-amber/60 text-sm font-bold text-amber">{i + 1}</span><span className="text-muted-foreground">{s}</span></li>)}</ol>
+          <ol className="grid gap-3 md:grid-cols-2">{bp.journey.map((s, i) => <li key={i} className="flex gap-3 rounded-card border border-border bg-card p-4"><span className="grid size-7 shrink-0 place-items-center rounded-full text-sm font-bold" style={{ background: `${ACCENTS[i % ACCENTS.length]}26`, border: `1px solid ${ACCENTS[i % ACCENTS.length]}99`, color: ACCENTS[i % ACCENTS.length] }}>{i + 1}</span><span className="text-muted-foreground">{s}</span></li>)}</ol>
         </section>
       )}
       {mem.some(([, v]) => v) && (

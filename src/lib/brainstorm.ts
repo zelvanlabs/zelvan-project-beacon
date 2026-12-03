@@ -93,7 +93,7 @@ async function postJson(body: Record<string, unknown>) {
 }
 
 export const claimAnonChats = () => postJson({ action: "claim" });
-export const submitBrainstormLead = (b: { session_id: string; name: string; email: string; company: string; phone: string; preferred_times: string }) =>
+export const submitBrainstormLead = (b: { session_id: string; name: string; email: string; company: string; phone: string; preferred_times: string; message?: string }) =>
   postJson({ action: "submit", ...b });
 
 export function planToMarkdown(p: Plan): string {

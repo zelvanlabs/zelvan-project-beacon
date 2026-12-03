@@ -7,7 +7,9 @@ import { PlanPanel, hasPlan } from "@/components/brainstorm/PlanPanel";
 import { Button } from "@/components/ui/button";
 import { Markdown } from "@/lib/markdown";
 import { supabase, type Plan } from "@/lib/supabase";
-import { ACCEPT, ANON_LIMIT, ChatError, MAX_FILES, MAX_FILE_BYTES, buildBlueprint, claimAnonChats, streamChat, submitBrainstormLead, type Blueprint, type ChatMsg } from "@/lib/brainstorm";
+import { ACCEPT, ANON_LIMIT, ChatError, MAX_FILES, MAX_FILE_BYTES, buildBlueprint, claimAnonChats, streamChat, type Blueprint, type ChatMsg } from "@/lib/brainstorm";
+import { SendToTeam } from "@/components/brainstorm/SendToTeam";
+import { SentScreen } from "@/components/brainstorm/SentScreen";
 import { BlueprintReport } from "@/components/brainstorm/BlueprintDiagram";
 
 const GREETING: ChatMsg = {
@@ -24,6 +26,7 @@ type ChatRow = { id: string; title: string; updated_at: string };
 export function BrainstormChat({ embedded = false }: { embedded?: boolean }) {
   const [user, setUser] = useState<{ id: string; email: string } | null>(null);
   const [authReady, setAuthReady] = useState(false);
+  const [celebrate, setCelebrate] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMsg[]>([GREETING]);
   const [plan, setPlan] = useState<Plan | null>(null);
   const [sessionId, setSessionId] = useState<string | null>(null);
@@ -270,7 +273,7 @@ export function BrainstormChat({ embedded = false }: { embedded?: boolean }) {
                   </div>
                 )}
                 {showContact && !sent && sessionId && (
-                  <ContactCard sessionId={sessionId} email={user?.email ?? ""} onDone={() => { setSent(true); setShowContact(false); setMessages((m) => [...m, { id: uid(), role: "assistant", content: "Thank you. Your plan and details are with our team, and a person will reply within one business day." }]); }} />
+                  <SendToTeam sessionId={sessionId} fallbackEmail={user?.email ?? ""} onDone={(n) => { setSent(true); setShowContact(false); setCelebrate(n); setMessages((m) => [...m, { id: uid(), role: "assistant", content: "Thank you. Your plan and details are with our team, and a person will reply within one business day." }]); }} />
                 )}
                 {sent && <p className="rounded-lg border border-border-hi px-4 py-3 text-sm text-foreground">Sent to our team. A person will reply within one business day.</p>}
                 {gate && !user && (
@@ -331,7 +334,7 @@ export function BrainstormChat({ embedded = false }: { embedded?: boolean }) {
             {sent ? (
               <p className="rounded-card border border-border-hi px-5 py-4">Sent to our team. A person will reply within one business day.</p>
             ) : showContact && sessionId ? (
-              <ContactCard sessionId={sessionId} email={user?.email ?? ""} onDone={() => { setSent(true); setShowContact(false); }} />
+              <SendToTeam sessionId={sessionId} fallbackEmail={user?.email ?? ""} onDone={(n) => { setSent(true); setShowContact(false); setCelebrate(n); }} />
             ) : (
               <div className="flex flex-wrap gap-3">
                 <Button type="button" onClick={() => setShowContact(true)} className="btn-shine rounded-lg font-semibold">This is right, send it to our team</Button>
@@ -342,7 +345,8 @@ export function BrainstormChat({ embedded = false }: { embedded?: boolean }) {
         } />
       </section>
     ) : chatSection;
-  return embedded ? body : <PageShell>{body}</PageShell>;
+  const screen = celebrate !== null ? <SentScreen name={celebrate} onClose={() => setCelebrate(null)} /> : null;
+  return embedded ? <>{body}{screen}</> : <PageShell>{body}{screen}</PageShell>;
 }
 
 function TypingDots() {
@@ -353,38 +357,3 @@ function TypingDots() {
   );
 }
 
-function ContactCard({ sessionId, email, onDone }: { sessionId: string; email: string; onDone: () => void }) {
-  const [f, setF] = useState({ name: "", email, company: "", phone: "", times: "" });
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState("");
-  const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF((x) => ({ ...x, [k]: e.target.value }));
-  const field = "mt-1 block w-full rounded-lg border border-input bg-card px-3 py-2 text-foreground placeholder:text-night-meta focus-visible:outline-2 focus-visible:outline-ring";
-  async function submit(e: FormEvent) {
-    e.preventDefault();
-    setErr("");
-    if (f.name.trim().length < 2) return setErr("Please tell us your name.");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) return setErr("That email address doesn't look right.");
-    setBusy(true);
-    try {
-      await submitBrainstormLead({ session_id: sessionId, name: f.name.trim(), email: f.email.trim(), company: f.company.trim(), phone: f.phone.trim(), preferred_times: f.times.trim() });
-      onDone();
-    } catch (x) {
-      setErr(x instanceof Error ? x.message : "Something went wrong.");
-    } finally { setBusy(false); }
-  }
-  return (
-    <form onSubmit={(e) => void submit(e)} noValidate className="rise-in rounded-card border border-amber/60 bg-card p-5">
-      <h2 className="text-xl">Send your plan to our team</h2>
-      <p className="mt-1 text-sm text-muted-foreground">We reply within one business day, usually to set up a free scope call.</p>
-      <div className="mt-4 grid gap-3 sm:grid-cols-2">
-        <div><label htmlFor="c-name" className="text-sm font-medium">Name</label><input id="c-name" autoComplete="name" className={field} value={f.name} onChange={set("name")} /></div>
-        <div><label htmlFor="c-email" className="text-sm font-medium">Email</label><input id="c-email" type="email" autoComplete="email" className={field} value={f.email} onChange={set("email")} /></div>
-        <div><label htmlFor="c-co" className="text-sm font-medium">Company <span className="font-normal text-night-meta">(optional)</span></label><input id="c-co" autoComplete="organization" className={field} value={f.company} onChange={set("company")} /></div>
-        <div><label htmlFor="c-ph" className="text-sm font-medium">Phone or WhatsApp <span className="font-normal text-night-meta">(optional)</span></label><input id="c-ph" type="tel" autoComplete="tel" className={field} value={f.phone} onChange={set("phone")} /></div>
-      </div>
-      <div className="mt-3"><label htmlFor="c-times" className="text-sm font-medium">Best times for a call <span className="font-normal text-night-meta">(optional, with your time zone)</span></label><input id="c-times" className={field} value={f.times} onChange={set("times")} /></div>
-      {err && <p role="alert" className="mt-3 text-sm text-destructive">{err}</p>}
-      <Button type="submit" disabled={busy} className="mt-4 rounded-lg font-semibold">{busy ? "Sending..." : "Send to our team"}</Button>
-    </form>
-  );
-}
