@@ -514,3 +514,34 @@ html.night-root body {
 /* voice waveform on the receptionist scene */
 .art-wave { transform-box: fill-box; transform-origin: center; animation: art-wave 1.1s ease-in-out infinite; }
 @keyframes art-wave { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+
+/* Light band used between the dark ones: same tokens, warm cream, a deeper amber so amber text stays readable. */
+.theme-day {
+  color-scheme: light;
+  --background: oklch(0.955 0.022 88);
+  --foreground: oklch(0.25 0.04 215);
+  --card: oklch(0.995 0.004 88);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.995 0.004 88);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.56 0.15 52);
+  --primary-foreground: oklch(0.99 0.004 88);
+  --secondary: oklch(0.925 0.025 88);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.925 0.025 88);
+  --muted-foreground: oklch(0.42 0.04 212);
+  --accent: oklch(0.925 0.025 88);
+  --accent-foreground: var(--foreground);
+  --border: oklch(0.86 0.03 88);
+  --border-hi: oklch(0.76 0.05 85);
+  --input: oklch(0.8 0.04 85);
+  --ring: oklch(0.56 0.15 52);
+  --amber: oklch(0.56 0.15 52);
+  --night-meta: oklch(0.46 0.035 208);
+  color: var(--foreground);
+  background-color: var(--background);
+  background-image: none;
+}
+.band-in.theme-night { background-image: none; background-color: oklch(0.235 0.036 220.2); }
+.band-in .hairline { border-top: 0; }
+.band-in .hairline::before, .band-in .hairline::after { display: none; }
