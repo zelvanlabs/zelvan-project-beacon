@@ -28,3 +28,17 @@ export function Band({ tone, top = null, bottom = null, children, className = ""
     </div>
   );
 }
+
+/** Wraps each child in a Band, alternating dark and cream with slanted edges that zig-zag. The first is always dark. */
+export function Bands({ children }: { children: ReactNode }) {
+  const items = (Array.isArray(children) ? children.flat(Infinity) : [children]).filter(Boolean) as ReactNode[];
+  return (
+    <>
+      {items.map((child, i) => (
+        <Band key={i} tone={i % 2 === 0 ? "night" : "day"} top={i === 0 ? null : i % 2 === 1 ? "u" : "d"} bottom={i === items.length - 1 ? null : i % 2 === 0 ? "u" : "d"}>
+          {child}
+        </Band>
+      ))}
+    </>
+  );
+}

@@ -545,3 +545,11 @@ html.night-root body {
 .band-in.theme-night { background-image: none; background-color: oklch(0.235 0.036 220.2); }
 .band-in .hairline { border-top: 0; }
 .band-in .hairline::before, .band-in .hairline::after { display: none; }
+
+/* Thin reading-progress bar across the top, driven by scroll (no JavaScript). Hidden where unsupported. */
+.scroll-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .scroll-progress { display: block; position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; background: linear-gradient(90deg, #8CC3A4, #F2A93B, #E2866A); transform-origin: 0 50%; transform: scaleX(0); animation: scroll-progress linear both; animation-timeline: scroll(root); }
+}
+@keyframes scroll-progress { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .scroll-progress { display: none !important; } }

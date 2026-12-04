@@ -1,3 +1,4 @@
+import { ContactArt } from "@/components/site/SectionArt";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { useContent } from "@/lib/content";
@@ -84,6 +85,7 @@ export function Contact() {
             Prefer email?{" "}
             <a href={`mailto:${c.email}`} className="text-amber underline underline-offset-4">{c.email}</a>
           </p>
+          <div className="reveal mt-10 hidden max-w-sm md:block"><ContactArt /></div>
         </div>
         <div className="reveal rounded-chat border border-border bg-card p-6 shadow-chat backdrop-blur-md md:col-span-6 md:col-start-7 md:p-9">
           {done ? (

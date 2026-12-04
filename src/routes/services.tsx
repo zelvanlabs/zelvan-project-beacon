@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArtCard, ServiceArt } from "@/components/site/Illustrations";
 import { PageShell } from "@/components/site/PageShell";
+import { Bands } from "@/components/site/Band";
 import { CtaBand, PageHero, StartButton } from "@/components/site/Blocks";
 import { Process, stagger, track } from "@/components/site/Sections";
 import { loadContent, useContent } from "@/lib/content";
@@ -23,6 +24,7 @@ function Page() {
   ];
   return (
     <PageShell>
+      <Bands>
       <PageHero eyebrow="Services" title="What we build for small businesses." intro="Chatbots that answer, websites that convert, and apps that take manual work off your team. Pick one, or tell us what you have in mind and we will shape it with you.">
         <StartButton />
         <Link to="/brainstorm" className="text-foreground underline underline-offset-4 hover:text-amber">Talk it through with Zel first</Link>
@@ -50,6 +52,7 @@ function Page() {
 
       <Process />
       <CtaBand />
+      </Bands>
     </PageShell>
   );
 }

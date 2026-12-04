@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ReceptionistArt } from "@/components/site/Illustrations";
 import { PageShell } from "@/components/site/PageShell";
+import { Bands } from "@/components/site/Band";
 import { Band, CardGrid, CtaBand, FaqList, PageHero, StartButton, Timeline } from "@/components/site/Blocks";
 import { loadContent, useContent } from "@/lib/content";
 import { pageHead } from "@/lib/seo";
@@ -15,6 +16,7 @@ function Page() {
   const c = useContent("page.receptionist");
   return (
     <PageShell>
+      <Bands>
       <PageHero eyebrow={c.eyebrow} title={c.title} intro={c.intro} art={<ReceptionistArt />}>
         <StartButton label="Book a free scope call" />
         <Link to="/chatbots" className="text-foreground underline underline-offset-4 hover:text-amber">Looking for a custom chatbot?</Link>
@@ -39,6 +41,7 @@ function Page() {
         <div className="max-w-3xl"><FaqList items={c.faqs} /></div>
       </Band>
       <CtaBand title="See it with your own details" text="Book a free 30-minute call. We will walk through how it would work for your business and give you a fixed written quote." />
+      </Bands>
     </PageShell>
   );
 }

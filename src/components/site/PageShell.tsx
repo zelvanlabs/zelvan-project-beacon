@@ -20,6 +20,7 @@ export function PageShell({ children }: { children: ReactNode }) {
       <a href="#main" className="sr-only z-50 rounded-lg bg-amber px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
         Skip to content
       </a>
+      <div className="scroll-progress" aria-hidden="true" />
       <Header />
       <main id="main">{children}</main>
       <Footer />

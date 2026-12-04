@@ -3,13 +3,11 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { HorizonSun } from "@/components/site/HorizonSun";
 import { SectionHead, stagger, track } from "@/components/site/Sections";
 
 export function PageHero({ eyebrow, title, intro, children, art }: { eyebrow: string; title: string; intro: string; children?: ReactNode; art?: ReactNode }) {
   return (
     <section className="relative isolate overflow-hidden">
-      <HorizonSun className="-z-10 right-[-30rem] top-[-2rem] w-[46rem] opacity-25 md:opacity-70 md:right-[-16rem] md:top-[-5rem]" />
       <div className="grid-floor" aria-hidden="true" />
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-16 md:grid-cols-12 md:px-8 md:pb-24 md:pt-24">
         <div className={art ? "md:col-span-7" : "md:col-span-12"}>

@@ -3,6 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { LayoutGrid, List, Newspaper, Search } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
+import { Bands } from "@/components/site/Band";
 import { CtaBand, PageHero } from "@/components/site/Blocks";
 import { PostCard } from "@/components/site/PostCards";
 import { publishedPostsQuery } from "@/lib/posts-query";
@@ -42,6 +43,7 @@ function Page() {
 
   return (
     <PageShell>
+      <Bands>
       <PageHero eyebrow="Blog" title="Practical notes for small businesses." intro="Plain-language writing on chatbots, websites and web apps, and how to decide what is worth building." />
       <section aria-label="Posts" className="hairline">
         <div className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
@@ -104,6 +106,7 @@ function Page() {
         </div>
       </section>
       <CtaBand />
+      </Bands>
     </PageShell>
   );
 }

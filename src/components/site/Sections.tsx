@@ -1,3 +1,4 @@
+import { ProcessArt, FaqArt } from "@/components/site/SectionArt";
 import type { CSSProperties, PointerEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { Logo, Wordmark } from "@/components/Logo";
@@ -79,8 +80,13 @@ export function Process() {
                   {i + 1}
                 </span>
                 <div onPointerMove={track} className="spot rounded-card border border-border bg-card p-6 backdrop-blur-md transition-[border-color,translate] duration-300 hover:-translate-y-0.5 hover:border-border-hi md:p-7">
-                  <h3 className="text-2xl md:text-3xl"><span className="sr-only">Step {i + 1}: </span>{t}</h3>
-                  <p className="mt-2 max-w-[55ch] text-muted-foreground">{d}</p>
+                  <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-2xl md:text-3xl"><span className="sr-only">Step {i + 1}: </span>{t}</h3>
+                      <p className="mt-2 max-w-[55ch] text-muted-foreground">{d}</p>
+                    </div>
+                    <div className="h-24 w-36 shrink-0" aria-hidden="true"><ProcessArt step={i} /></div>
+                  </div>
                 </div>
               </li>
             ))}
@@ -97,7 +103,7 @@ export function Faq() {
     <section id="faq" aria-labelledby="faq-h" className="hairline">
       <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
         <div className="grid gap-12 md:grid-cols-12">
-          <SectionHead n="04" label="FAQ" id="faq-h" title={c.title} className="md:col-span-4" />
+          <div className="md:col-span-4"><SectionHead n="04" label="FAQ" id="faq-h" title={c.title} /><div className="reveal mt-8 hidden max-w-xs md:block"><FaqArt /></div></div>
           <Accordion type="single" collapsible className="space-y-3 md:col-span-8">
             {c.items.map(([q, a], i) => (
               <AccordionItem

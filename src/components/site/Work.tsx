@@ -3,6 +3,7 @@ import { publishedProjectsQuery } from "@/lib/projects-query";
 import { serviceLabels } from "@/lib/labels";
 import { SectionHead, stagger } from "@/components/site/Sections";
 import type { PointerEvent } from "react";
+import { ServiceArt } from "@/components/site/Illustrations";
 import { Markdown } from "@/lib/markdown";
 
 function track(e: PointerEvent<HTMLElement>) {
@@ -24,6 +25,7 @@ function StatusPill({ status }: { status: "ongoing" | "completed" | "paused" }) 
   );
 }
 
+const coverIndex: Record<string, number> = { chatbot: 0, website: 1, webapp: 2, other: 3 };
 const card = "spot reveal flex flex-col rounded-card border border-border bg-card p-7 backdrop-blur-md transition-[border-color,translate] duration-300 hover:-translate-y-1 hover:border-border-hi";
 
 export function Work() {
@@ -37,8 +39,10 @@ export function Work() {
           <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((p, i) => (
               <li key={p.id} onPointerMove={track} className={card} style={stagger(i)}>
-                {p.cover_url && (
+                {p.cover_url ? (
                   <img src={p.cover_url} alt={`Screenshot of ${p.title}`} loading="lazy" width={1200} height={750} className="mb-6 aspect-[16/10] w-full rounded-lg border border-border object-cover" />
+                ) : (
+                  <div className="mb-6 aspect-[16/10] w-full overflow-hidden rounded-lg border border-border" aria-hidden="true"><ServiceArt index={coverIndex[p.category] ?? 3} /></div>
                 )}
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-sm font-semibold text-amber">{serviceLabels[p.category]}</span>

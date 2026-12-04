@@ -1,3 +1,5 @@
+import { Send } from "lucide-react";
+import { Logo } from "@/components/Logo";
 import { useEffect, useRef, useState } from "react";
 
 type Msg = { from: "visitor" | "zel"; text: string };
@@ -70,11 +72,18 @@ export function ChatDemo() {
     <section
       id="demo"
       aria-label="Scripted chat demo with Zel"
-      className="flex h-[30rem] flex-col rounded-chat border border-border bg-chat text-foreground shadow-chat backdrop-blur-md"
+      className="flex h-[32rem] flex-col rounded-chat border border-border bg-chat text-foreground shadow-chat backdrop-blur-md"
     >
-      <header className="flex items-center justify-between gap-3 border-b border-border px-6 py-5">
-        <p className="min-w-0 truncate font-bold">Zel, demo bot</p>
-        <span className="shrink-0 text-sm text-muted-foreground">Scripted demo</span>
+      <div className="flex h-1 overflow-hidden rounded-t-chat" aria-hidden="true"><span className="flex-1 bg-[#8CC3A4]" /><span className="flex-1 bg-amber" /><span className="flex-1 bg-[#E2866A]" /></div>
+      <header className="flex items-center justify-between gap-3 border-b border-border px-6 py-4">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#19B8A6]" aria-hidden="true"><Logo size={26} zColor="#0b2229" /></span>
+          <div className="min-w-0">
+            <p className="truncate font-bold leading-tight">Zel, demo bot</p>
+            <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><span className="pulse-dot size-2 rounded-full bg-[#19B8A6]" aria-hidden="true" />Online</p>
+          </div>
+        </div>
+        <span className="shrink-0 rounded-full border border-border-hi px-3 py-1 text-xs text-muted-foreground">Scripted demo</span>
       </header>
       <div ref={logRef} role="log" aria-live="polite" aria-relevant="additions" className="flex-1 space-y-3 overflow-y-auto px-6 py-5">
         {msgs.map((m, i) => (
@@ -97,7 +106,7 @@ export function ChatDemo() {
           </div>
         )}
       </div>
-      <div className="min-h-[4.5rem] border-t border-border px-6 py-4">
+      <div className="border-t border-border px-6 py-4">
         {ready && (
           <ul className="flex flex-wrap gap-2" aria-label="Ask Zel">
             {chips.filter((c) => !used.includes(c.q) || c.scroll).map((c) => (
@@ -113,6 +122,9 @@ export function ChatDemo() {
             ))}
           </ul>
         )}
+        <div className="mt-3 flex items-center gap-2 rounded-full border border-border-hi px-4 py-2 text-sm text-night-meta" aria-hidden="true">
+          Pick a question above<span className="ml-auto grid size-8 place-items-center rounded-full bg-amber text-primary-foreground"><Send className="size-4" /></span>
+        </div>
       </div>
     </section>
   );

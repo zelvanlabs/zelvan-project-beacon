@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
+import { Bands } from "@/components/site/Band";
 import { Band, CardGrid, CtaBand, PageHero, StartButton } from "@/components/site/Blocks";
 import { loadContent, useContent } from "@/lib/content";
 import { pageHead } from "@/lib/seo";
@@ -15,6 +16,7 @@ function Page() {
   const contact = useContent("site.contact");
   return (
     <PageShell>
+      <Bands>
       <PageHero eyebrow="About" title={c.title} intro={c.intro}>
         <StartButton />
         <a href={`mailto:${contact.email}`} className="text-foreground underline underline-offset-4 hover:text-amber">{contact.email}</a>
@@ -28,6 +30,7 @@ function Page() {
         </div>
       </Band>
       <CtaBand title="Want to work together?" text="Tell us what you are building. We reply within one business day, usually to set up a free scope call." />
+      </Bands>
     </PageShell>
   );
 }
