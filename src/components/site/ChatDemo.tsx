@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 type Msg = { from: "visitor" | "zel"; text: string };
 
 const intro: Msg[] = [
-  { from: "visitor", text: "Hi, we get the same support questions all day. Could you build us a chatbot for that?" },
+  { from: "visitor", text: "Hi, we get the same support questions all day. Could you build us a chatbot, and automate the follow-ups too?" },
   { from: "zel", text: "Yes. We start with a free 30-minute scope call to understand your questions and documents." },
   { from: "zel", text: "Then you get a fixed written quote. While we build, you see a working demo every week." },
   { from: "zel", text: "When it's ready we launch it on your site and stay on for changes. Anything you'd like to know?" },
@@ -71,7 +71,7 @@ export function ChatDemo() {
   return (
     <section
       id="demo"
-      aria-label="Scripted chat demo with Zel"
+      aria-label="Scripted chat demo"
       className="flex h-[32rem] flex-col rounded-chat border border-border bg-chat text-foreground shadow-chat backdrop-blur-md"
     >
       <div className="flex h-1 overflow-hidden rounded-t-chat" aria-hidden="true"><span className="flex-1 bg-[#8CC3A4]" /><span className="flex-1 bg-amber" /><span className="flex-1 bg-[#E2866A]" /></div>
@@ -79,7 +79,7 @@ export function ChatDemo() {
         <div className="flex min-w-0 items-center gap-3">
           <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#19B8A6]" aria-hidden="true"><Logo size={26} zColor="#0b2229" /></span>
           <div className="min-w-0">
-            <p className="truncate font-bold leading-tight">Zel, demo bot</p>
+            <p className="truncate font-bold leading-tight">Demo assistant</p>
             <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><span className="pulse-dot size-2 rounded-full bg-[#19B8A6]" aria-hidden="true" />Online</p>
           </div>
         </div>
@@ -94,12 +94,12 @@ export function ChatDemo() {
               (m.from === "visitor" ? "ml-auto bg-amber text-primary-foreground" : "border border-border bg-bubble/60 text-foreground")
             }
           >
-            <span className="sr-only">{m.from === "visitor" ? "Visitor: " : "Zel: "}</span>
+            <span className="sr-only">{m.from === "visitor" ? "Visitor: " : "Assistant: "}</span>
             {m.text}
           </p>
         ))}
         {typing && (
-          <div className="flex w-fit gap-1 rounded-bubble border border-border bg-bubble/60 px-4 py-3" aria-label="Zel is typing">
+          <div className="flex w-fit gap-1 rounded-bubble border border-border bg-bubble/60 px-4 py-3" aria-label="Assistant is typing">
             {[0, 1, 2].map((d) => (
               <span key={d} className="typing-dot block size-1.5 rounded-full bg-foreground" style={{ animationDelay: `${d * 150}ms` }} />
             ))}
@@ -108,7 +108,7 @@ export function ChatDemo() {
       </div>
       <div className="border-t border-border px-6 py-4">
         {ready && (
-          <ul className="flex flex-wrap gap-2" aria-label="Ask Zel">
+          <ul className="flex flex-wrap gap-2" aria-label="Ask a question">
             {chips.filter((c) => !used.includes(c.q) || c.scroll).map((c) => (
               <li key={c.q}>
                 <button

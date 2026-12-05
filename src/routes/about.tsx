@@ -7,7 +7,7 @@ import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
   loader: ({ context }) => loadContent(context.queryClient, "page.about"),
-  head: () => pageHead("About", "Zelvan Labs is a small tech studio in Karachi building chatbots, websites and web apps, working remotely with clients worldwide."),
+  head: () => pageHead("About", "Zelvan Labs is a small tech studio in Karachi building chatbots, AI agents and automations, working remotely with clients worldwide."),
   component: Page,
 });
 

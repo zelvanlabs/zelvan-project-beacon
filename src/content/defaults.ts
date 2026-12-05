@@ -26,22 +26,21 @@ export type AboutPage = {
 // any group; the site falls back to these defaults when nothing has been saved.
 export const defaults = {
   "home.hero": {
-    eyebrow: "Small tech studio",
+    eyebrow: "Automation and AI agents studio",
     line1: "Chatbots that answer.",
-    line2: "Websites that load.",
-    line3: "Apps that work.",
+    line2: "Agents that act.",
+    line3: "Work that runs itself.",
     intro:
-      "Zelvan Labs is a small tech studio. We design, build and look after the digital side of your business, from the first sketch to launch and after.",
-    cta: "Start a project",
-    demoLink: "Talk to our demo bot",
+      "Zelvan Labs is a small studio that builds chatbots, AI agents and automations. We take repeat work off your team, from the first call to launch and after.",
+    cta: "Book a free scope call",
+    demoLink: "Try the demo chat",
   },
   "home.services": {
     items: [
-      { name: "Chatbots", desc: "Answer repeat questions from your own documents, day and night.", items: "support bots, lead qualification, document Q&A, WhatsApp and Slack bots" },
-      { name: "Websites", desc: "Fast, clear sites that turn visitors into enquiries.", items: "marketing sites, landing pages, content editing, SEO setup, analytics" },
-      { name: "Apps", desc: "Custom tools that take manual work off your team.", items: "dashboards, client portals, booking systems, internal tools, MVPs" },
+      { name: "Chatbots", desc: "Answer repeat questions from your own documents, day and night.", items: "support bots, lead qualification, document Q&A, website and WhatsApp bots" },
+      { name: "Agents and automation", desc: "Connect your tools and let AI handle the routine steps, with a person approving the important ones.", items: "lead routing, follow-ups, invoice and form processing, calendar and CRM sync, AI agents with approvals" },
     ],
-    note: "Something else? Automations, integrations and APIs are part of the job too.",
+    note: "Something else you repeat every week? Tell us, and we will say honestly whether it can be automated.",
     noteLink: "Tell us what you need.",
   },
   "home.receptionist": {
@@ -62,8 +61,8 @@ export const defaults = {
   "home.faq": {
     title: "Questions",
     items: [
-      P("How much does a project cost?", "It depends on scope. Small websites and chatbots usually need a short call first so we understand what you need. Every project gets a fixed-price written quote before any work starts."),
-      P("How long does it take?", "Typical small projects take 2 to 6 weeks depending on scope. Larger web apps take longer, and the timeline is written into your quote."),
+      P("How much does a project cost?", "It depends on scope. Chatbots and automations usually need a short call first so we understand what you need. Every project gets a fixed-price written quote before any work starts."),
+      P("How long does it take?", "Typical small projects take 2 to 6 weeks depending on scope. Larger automations that connect many systems take longer, and the timeline is written into your quote."),
       P("Who owns the code?", "You do. Once the project is paid for, the code, designs and everything we build for it belong to you."),
       P("Do you work with clients outside Pakistan?", "Yes. We are remote-first and work with clients worldwide. Payment is by international bank transfer."),
       P("What happens after launch?", "We hand everything over. If you want, we offer optional monthly support for fixes, updates and improvements."),
@@ -76,12 +75,11 @@ export const defaults = {
     email: "zelvanlabs@gmail.com",
   },
   "site.footer": {
-    blurb: "A small tech studio building chatbots, websites and web apps. Based in Karachi, working worldwide.",
+    blurb: "A small studio building chatbots, AI agents and automations. Based in Karachi, working worldwide.",
     promises: ["Free scope call.", "Fixed quote.", "Weekly demos."],
   },
   "page.chatbots": services.chatbots,
-  "page.websites": services.websites,
-  "page.apps": services.apps,
+  "page.automation": services.automation,
   "page.receptionist": {
     eyebrow: "Our first product",
     title: "An AI receptionist that never misses a message.",
@@ -119,7 +117,7 @@ export const defaults = {
   "page.about": {
     title: "A small studio, on purpose.",
     intro:
-      "Zelvan Labs is a small tech studio based in Karachi, Pakistan. We design, build and look after chatbots, websites and web apps for businesses, working remotely with clients anywhere.",
+      "Zelvan Labs is a small tech studio based in Karachi, Pakistan. We design, build and look after chatbots, AI agents and automations for businesses, working remotely with clients anywhere.",
     principles: [
       { t: "Plain language", d: "No jargon and no buzzwords. We explain what we are building and why, in words anyone on your team can follow." },
       { t: "Fixed quotes", d: "A written scope, timeline and price before work starts, so there are no hourly surprises." },

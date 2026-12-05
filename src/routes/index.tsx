@@ -8,23 +8,15 @@ import { Services, Process, Faq } from "@/components/site/Sections";
 import { ClinicScene } from "@/components/site/ClinicScene";
 import { CalendarCheck, Clock, UserRound } from "lucide-react";
 import { Band } from "@/components/site/Band";
-import { HeroStage } from "@/components/site/HeroStage";
 import { Preloader } from "@/components/site/Preloader";
 import { Ticker } from "@/components/site/Ticker";
-import { Work } from "@/components/site/Work";
 import { Contact } from "@/components/site/Contact";
-import { publishedProjectsQuery } from "@/lib/projects-query";
-import { publishedPostsQuery } from "@/lib/posts-query";
 import { useContent } from "@/lib/content";
-import { useSuspenseQuery } from "@tanstack/react-query";
-import { PostCard } from "@/components/site/PostCards";
 import { site } from "@/config/site";
 
-const title = "Zelvan Labs | Chatbots, websites and web apps";
+const title = "Zelvan Labs | Chatbots, AI agents and automation";
 
 export const Route = createFileRoute("/")({
-  loader: ({ context }) =>
-    Promise.all([context.queryClient.ensureQueryData(publishedProjectsQuery), context.queryClient.ensureQueryData(publishedPostsQuery)]),
   head: () => ({
     meta: [
       { title },
@@ -57,24 +49,6 @@ export const Route = createFileRoute("/")({
 
 const rise = (i: number) => ({ "--i": i }) as CSSProperties;
 
-function LatestPosts() {
-  const { data: posts } = useSuspenseQuery(publishedPostsQuery);
-  if (posts.length === 0) return null;
-  return (
-    <section aria-labelledby="latest-h" className="hairline">
-      <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 id="latest-h" className="reveal text-4xl md:text-5xl">From the blog</h2>
-          <MoreLink to="/blog">All posts</MoreLink>
-        </div>
-        <ul className="mt-10 grid gap-6 md:grid-cols-3">
-          {posts.slice(0, 3).map((p, i) => <PostCard key={p.id} post={p} i={i} />)}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
 function Index() {
   const hero = useContent("home.hero");
   const rec = useContent("home.receptionist");
@@ -94,7 +68,7 @@ function Index() {
               </h1>
               <p className="rise-in mt-8 max-w-[52ch] text-lg text-muted-foreground" style={rise(4)}>{hero.intro}</p>
               <div className="rise-in mt-10 flex flex-wrap items-center gap-x-8 gap-y-4" style={rise(5)}>
-                <Button asChild size="lg" className="btn-shine rounded-lg font-semibold"><Link to="/start">{hero.cta}</Link></Button>
+                <Button asChild size="lg" className="btn-shine rounded-lg font-semibold"><Link to="/contact">{hero.cta}</Link></Button>
                 <a href="#demo" className="text-foreground underline underline-offset-4 hover:text-amber">{hero.demoLink}</a>
               </div>
             </div>
@@ -105,13 +79,7 @@ function Index() {
               <ChatDemo />
             </div>
           </section>
-          <Ticker variant="band" items={["Chatbots and AI agents", "AI receptionist", "Business websites", "Web apps and dashboards", "Fixed written quotes", "Weekly demos"]} />
-          <section aria-labelledby="stage-h" className="mx-auto max-w-7xl px-5 pb-8 pt-16 md:px-8 md:pt-24">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-amber">How we start</p>
-            <h2 id="stage-h" className="mt-3 max-w-[22ch] text-3xl md:text-5xl">Tell Zel what you need. Watch the plan get drawn.</h2>
-            <p className="mt-4 max-w-[58ch] text-lg text-muted-foreground">Before you spend anything, Zel turns your idea into a blueprint you can click through. This is a sample of what it draws.</p>
-            <div className="mt-10"><HeroStage /></div>
-          </section>
+          <Ticker variant="band" items={["Chatbots and AI agents", "AI receptionist", "Workflow automation", "Lead routing and follow-ups", "Fixed written quotes", "Weekly demos"]} />
         </div>
       </Band>
       <Band tone="day" top="u" bottom="d">
@@ -134,9 +102,8 @@ function Index() {
         </section>
       </Band>
       <Band tone="day" top="u" bottom="d"><Process /></Band>
-      <Band tone="night" top="d" bottom="u"><Work /><LatestPosts /></Band>
-      <Band tone="day" top="u" bottom="d"><Faq /></Band>
-      <Band tone="night" top="d"><Contact /></Band>
+      <Band tone="night" top="d" bottom="u"><Faq /></Band>
+      <Band tone="day" top="u"><Contact /></Band>
     </PageShell>
   );
 }

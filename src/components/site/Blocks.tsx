@@ -24,10 +24,10 @@ export function PageHero({ eyebrow, title, intro, children, art }: { eyebrow: st
   );
 }
 
-export function StartButton({ label = "Start a project" }: { label?: string }) {
+export function StartButton({ label = "Book a free scope call" }: { label?: string }) {
   return (
     <Button asChild size="lg" className="btn-shine rounded-lg font-semibold">
-      <Link to="/start">{label}</Link>
+      <Link to="/contact">{label}</Link>
     </Button>
   );
 }

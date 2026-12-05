@@ -1,25 +1,24 @@
 import { Link } from "@tanstack/react-router";
 import type { Service } from "@/content/services";
 import { useContent } from "@/lib/content";
-import { AppArt, ChatbotArt, WebsiteArt } from "@/components/site/Illustrations";
+import { AppArt, ChatbotArt } from "@/components/site/Illustrations";
 import { PageShell } from "@/components/site/PageShell";
 import { Bands } from "@/components/site/Band";
 import { Band, CardGrid, CtaBand, FaqList, MoreLink, PageHero, StartButton, Timeline } from "@/components/site/Blocks";
 
-const slugs = ["chatbots", "websites", "apps"] as const;
+const slugs = ["chatbots", "automation"] as const;
 
 export function ServicePage({ slug }: { slug: Service["slug"] }) {
   const all = {
     chatbots: useContent("page.chatbots"),
-    websites: useContent("page.websites"),
-    apps: useContent("page.apps"),
+    automation: useContent("page.automation"),
   };
   const s = all[slug];
   const others = slugs.filter((x) => x !== slug).map((x) => all[x]);
   return (
     <PageShell>
       <Bands>
-      <PageHero eyebrow={s.eyebrow} title={s.title} intro={s.intro} art={slug === "chatbots" ? <ChatbotArt /> : slug === "websites" ? <WebsiteArt /> : <AppArt />}>
+      <PageHero eyebrow={s.eyebrow} title={s.title} intro={s.intro} art={slug === "chatbots" ? <ChatbotArt /> : <AppArt />}>
         <StartButton />
         <Link to="/ai-receptionist" className="text-foreground underline underline-offset-4 hover:text-amber">See our AI receptionist</Link>
       </PageHero>
@@ -40,7 +39,7 @@ export function ServicePage({ slug }: { slug: Service["slug"] }) {
       <Band id="faq-h" n="03" label="FAQ" title="Questions">
         <div className="max-w-3xl"><FaqList items={s.faqs} /></div>
       </Band>
-      <Band id="more-h" n="04" label="Also" title="Other things we build">
+      <Band id="more-h" n="04" label="Also" title="Also from us">
         <ul className="grid gap-6 md:grid-cols-2">
           {others.map((o) => (
             <li key={o.slug} className="reveal rounded-card border border-border bg-card p-7 backdrop-blur-md">

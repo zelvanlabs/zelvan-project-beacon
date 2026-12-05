@@ -9,11 +9,12 @@ import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/services")({
   loader: ({ context }) => Promise.all([loadContent(context.queryClient, "home.services"), loadContent(context.queryClient, "home.receptionist")]),
-  head: () => pageHead("Services", "Chatbots, websites, web apps and an AI receptionist for small businesses. Built by a small studio in Karachi, with a fixed written quote."),
+  head: () => pageHead("Services", "Chatbots, AI agents, workflow automation and an AI receptionist for small businesses. Built by a small studio in Karachi, with a fixed written quote."),
   component: Page,
 });
 
-const links = ["/chatbots", "/websites", "/apps", "/ai-receptionist"] as const;
+const links = ["/chatbots", "/automation", "/ai-receptionist"] as const;
+const artIndex = [0, 2, 3] as const;
 
 function Page() {
   const services = useContent("home.services");
@@ -25,9 +26,8 @@ function Page() {
   return (
     <PageShell>
       <Bands>
-      <PageHero eyebrow="Services" title="What we build for small businesses." intro="Chatbots that answer, websites that convert, and apps that take manual work off your team. Pick one, or tell us what you have in mind and we will shape it with you.">
+      <PageHero eyebrow="Services" title="What we build for small businesses." intro="Chatbots that answer, agents and automations that take repeat work off your team, and an AI receptionist for clinics and local businesses. Pick one, or tell us what you have in mind.">
         <StartButton />
-        <Link to="/brainstorm" className="text-foreground underline underline-offset-4 hover:text-amber">Talk it through with Zel first</Link>
       </PageHero>
 
       <section aria-labelledby="all-services-h" className="mx-auto max-w-7xl px-5 pb-24 md:px-8 md:pb-32">
@@ -35,7 +35,7 @@ function Page() {
         <ul className="grid gap-6 md:grid-cols-2">
           {cards.map((s, i) => (
             <li key={s.name} onPointerMove={track} className="group spot reveal flex flex-col rounded-card border border-border bg-card p-6 backdrop-blur-md transition-[border-color,translate] duration-300 hover:-translate-y-1 hover:border-border-hi md:p-7" style={{ ...stagger(i), borderTop: `3px solid ${["var(--sage)", "var(--amber)", "var(--clay)", "var(--sand)"][i % 4]}` }}>
-              <ArtCard><ServiceArt index={i} /></ArtCard>
+              <ArtCard><ServiceArt index={artIndex[i] ?? 0} /></ArtCard>
               <p className="mt-6 flex items-center gap-3 text-sm font-semibold" style={{ color: ["var(--sage)", "var(--amber)", "var(--clay)", "var(--sand)"][i % 4] }} aria-hidden="true">{String(i + 1).padStart(2, "0")}<span className="h-px w-10 bg-current opacity-60" /></p>
               <h3 className="mt-3 text-3xl">{s.name}</h3>
               <p className="mt-3 text-muted-foreground">{s.desc}</p>

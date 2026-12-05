@@ -6,7 +6,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { useContent } from "@/lib/content";
 import { ArtCard, ServiceArt } from "@/components/site/Illustrations";
 
-const serviceLinks = ["/chatbots", "/websites", "/apps"] as const;
+const serviceLinks = ["/chatbots", "/automation"] as const;
+const artIndex = [0, 2] as const;
 
 export const stagger = (i: number) => ({ animationDelay: `${i * 70}ms` }) as CSSProperties;
 
@@ -35,7 +36,7 @@ export function Services() {
   return (
     <section id="services" aria-labelledby="services-h" className="mx-auto max-w-7xl px-5 pb-24 md:px-8 md:pb-32">
       <h2 id="services-h" className="sr-only">What we build</h2>
-      <ul className="grid gap-6 md:grid-cols-3">
+      <ul className="grid gap-6 md:grid-cols-2">
         {c.items.map((s, i) => (
           <li
             key={s.name}
@@ -43,7 +44,7 @@ export function Services() {
             className="group spot reveal rounded-card border border-border bg-card p-6 backdrop-blur-md transition-[border-color,translate] duration-300 hover:-translate-y-1 hover:border-border-hi md:p-7"
             style={{ ...stagger(i), borderTop: `3px solid ${["var(--sage)", "var(--amber)", "var(--clay)", "var(--sand)"][i % 4]}` }}
           >
-            <ArtCard><ServiceArt index={i} /></ArtCard>
+            <ArtCard><ServiceArt index={artIndex[i] ?? 0} /></ArtCard>
             <p className="mt-6 flex items-center gap-3 text-sm font-semibold" style={{ color: ["var(--sage)", "var(--amber)", "var(--clay)", "var(--sand)"][i % 4] }} aria-hidden="true">{String(i + 1).padStart(2, "0")}<span className="h-px w-10 bg-current opacity-60" /></p>
             <h3 className="mt-3 text-3xl">{s.name}</h3>
             <p className="mt-3 text-muted-foreground">{s.desc}</p>
@@ -103,7 +104,7 @@ export function Faq() {
     <section id="faq" aria-labelledby="faq-h" className="hairline">
       <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
         <div className="grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-4"><SectionHead n="04" label="FAQ" id="faq-h" title={c.title} /><div className="reveal mt-8 hidden max-w-xs md:block"><FaqArt /></div></div>
+          <div className="md:col-span-4"><SectionHead n="03" label="FAQ" id="faq-h" title={c.title} /><div className="reveal mt-8 hidden max-w-xs md:block"><FaqArt /></div></div>
           <Accordion type="single" collapsible className="space-y-3 md:col-span-8">
             {c.items.map(([q, a], i) => (
               <AccordionItem
@@ -146,8 +147,7 @@ export function Footer() {
             <ul className={col + " mt-5"}>
               <li><Link to="/services" className={a}>All services</Link></li>
               <li><Link to="/chatbots" className={a}>Chatbots</Link></li>
-              <li><Link to="/websites" className={a}>Websites</Link></li>
-              <li><Link to="/apps" className={a}>Web apps</Link></li>
+              <li><Link to="/automation" className={a}>Agents and automation</Link></li>
               <li><Link to="/ai-receptionist" className={a}>AI receptionist</Link></li>
             </ul>
           </nav>
@@ -155,10 +155,7 @@ export function Footer() {
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-night-meta">Company</p>
             <ul className={col + " mt-5"}>
               <li><Link to="/about" className={a}>About</Link></li>
-              <li><Link to="/work" className={a}>Work</Link></li>
-              <li><Link to="/blog" className={a}>Blog</Link></li>
               <li><Link to="/contact" className={a}>Contact</Link></li>
-              <li><Link to="/login" className={a}>Log in</Link></li>
             </ul>
           </nav>
         </div>

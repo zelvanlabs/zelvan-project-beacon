@@ -11,38 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AiReceptionistRouteImport } from './routes/ai-receptionist'
-import { Route as AppRouteImport } from './routes/app'
-import { Route as AppsRouteImport } from './routes/apps'
-import { Route as BrainstormRouteImport } from './routes/brainstorm'
+import { Route as AutomationRouteImport } from './routes/automation'
 import { Route as ChatbotsRouteImport } from './routes/chatbots'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as LoginRouteImport } from './routes/login'
 import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as RegisterRouteImport } from './routes/register'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ServicesRouteImport } from './routes/services'
-import { Route as StartRouteImport } from './routes/start'
 import { Route as TermsRouteImport } from './routes/terms'
-import { Route as WebsitesRouteImport } from './routes/websites'
-import { Route as WorkRouteImport } from './routes/work'
-import { Route as AdminIndexRouteImport } from './routes/admin.index'
-import { Route as AdminContentRouteImport } from './routes/admin.content'
-import { Route as AdminLeadsRouteImport } from './routes/admin.leads'
-import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
-import { Route as AdminPostsRouteImport } from './routes/admin.posts'
-import { Route as AdminProjectsRouteImport } from './routes/admin.projects'
-import { Route as AdminServicesRouteImport } from './routes/admin.services'
-import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
-import { Route as AdminLoginRouteImport } from './routes/admin_.login'
-import { Route as AppIndexRouteImport } from './routes/app.index'
-import { Route as AppAccountRouteImport } from './routes/app.account'
-import { Route as AppServicesRouteImport } from './routes/app.services'
-import { Route as AppSubscriptionsRouteImport } from './routes/app.subscriptions'
-import { Route as AppZelRouteImport } from './routes/app.zel'
-import { Route as BlogIndexRouteImport } from './routes/blog.index'
-import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -54,29 +29,14 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AiReceptionistRoute = AiReceptionistRouteImport.update({
   id: '/ai-receptionist',
   path: '/ai-receptionist',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppRoute = AppRouteImport.update({
-  id: '/app',
-  path: '/app',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AppsRoute = AppsRouteImport.update({
-  id: '/apps',
-  path: '/apps',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BrainstormRoute = BrainstormRouteImport.update({
-  id: '/brainstorm',
-  path: '/brainstorm',
+const AutomationRoute = AutomationRouteImport.update({
+  id: '/automation',
+  path: '/automation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChatbotsRoute = ChatbotsRouteImport.update({
@@ -89,24 +49,9 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RegisterRoute = RegisterRouteImport.update({
-  id: '/register',
-  path: '/register',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesRoute = ServicesRouteImport.update({
@@ -114,345 +59,92 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
-const StartRoute = StartRouteImport.update({
-  id: '/start',
-  path: '/start',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WebsitesRoute = WebsitesRouteImport.update({
-  id: '/websites',
-  path: '/websites',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkRoute = WorkRouteImport.update({
-  id: '/work',
-  path: '/work',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminIndexRoute = AdminIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminContentRoute = AdminContentRouteImport.update({
-  id: '/content',
-  path: '/content',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminLeadsRoute = AdminLeadsRouteImport.update({
-  id: '/leads',
-  path: '/leads',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminOrdersRoute = AdminOrdersRouteImport.update({
-  id: '/orders',
-  path: '/orders',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminPostsRoute = AdminPostsRouteImport.update({
-  id: '/posts',
-  path: '/posts',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminProjectsRoute = AdminProjectsRouteImport.update({
-  id: '/projects',
-  path: '/projects',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminServicesRoute = AdminServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminSettingsRoute = AdminSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminLoginRoute = AdminLoginRouteImport.update({
-  id: '/admin_/login',
-  path: '/admin/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AppIndexRoute = AppIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppAccountRoute = AppAccountRouteImport.update({
-  id: '/account',
-  path: '/account',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppServicesRoute = AppServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppSubscriptionsRoute = AppSubscriptionsRouteImport.update({
-  id: '/subscriptions',
-  path: '/subscriptions',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppZelRoute = AppZelRouteImport.update({
-  id: '/zel',
-  path: '/zel',
-  getParentRoute: () => AppRoute,
-} as any)
-const BlogIndexRoute = BlogIndexRouteImport.update({
-  id: '/blog/',
-  path: '/blog/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogSlugRoute = BlogSlugRouteImport.update({
-  id: '/blog/$slug',
-  path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/admin': typeof AdminRouteWithChildren
   '/ai-receptionist': typeof AiReceptionistRoute
-  '/app': typeof AppRouteWithChildren
-  '/apps': typeof AppsRoute
-  '/brainstorm': typeof BrainstormRoute
+  '/automation': typeof AutomationRoute
   '/chatbots': typeof ChatbotsRoute
   '/contact': typeof ContactRoute
-  '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
-  '/register': typeof RegisterRoute
-  '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
-  '/start': typeof StartRoute
   '/terms': typeof TermsRoute
-  '/websites': typeof WebsitesRoute
-  '/work': typeof WorkRoute
-  '/admin/content': typeof AdminContentRoute
-  '/admin/leads': typeof AdminLeadsRoute
-  '/admin/orders': typeof AdminOrdersRoute
-  '/admin/posts': typeof AdminPostsRoute
-  '/admin/projects': typeof AdminProjectsRoute
-  '/admin/services': typeof AdminServicesRoute
-  '/admin/settings': typeof AdminSettingsRoute
-  '/admin/login': typeof AdminLoginRoute
-  '/app/account': typeof AppAccountRoute
-  '/app/services': typeof AppServicesRoute
-  '/app/subscriptions': typeof AppSubscriptionsRoute
-  '/app/zel': typeof AppZelRoute
-  '/blog/$slug': typeof BlogSlugRoute
-  '/admin/': typeof AdminIndexRoute
-  '/app/': typeof AppIndexRoute
-  '/blog/': typeof BlogIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ai-receptionist': typeof AiReceptionistRoute
-  '/apps': typeof AppsRoute
-  '/brainstorm': typeof BrainstormRoute
+  '/automation': typeof AutomationRoute
   '/chatbots': typeof ChatbotsRoute
   '/contact': typeof ContactRoute
-  '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
-  '/register': typeof RegisterRoute
-  '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
-  '/start': typeof StartRoute
   '/terms': typeof TermsRoute
-  '/websites': typeof WebsitesRoute
-  '/work': typeof WorkRoute
-  '/admin/content': typeof AdminContentRoute
-  '/admin/leads': typeof AdminLeadsRoute
-  '/admin/orders': typeof AdminOrdersRoute
-  '/admin/posts': typeof AdminPostsRoute
-  '/admin/projects': typeof AdminProjectsRoute
-  '/admin/services': typeof AdminServicesRoute
-  '/admin/settings': typeof AdminSettingsRoute
-  '/admin/login': typeof AdminLoginRoute
-  '/app/account': typeof AppAccountRoute
-  '/app/services': typeof AppServicesRoute
-  '/app/subscriptions': typeof AppSubscriptionsRoute
-  '/app/zel': typeof AppZelRoute
-  '/blog/$slug': typeof BlogSlugRoute
-  '/admin': typeof AdminIndexRoute
-  '/app': typeof AppIndexRoute
-  '/blog': typeof BlogIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/admin': typeof AdminRouteWithChildren
   '/ai-receptionist': typeof AiReceptionistRoute
-  '/app': typeof AppRouteWithChildren
-  '/apps': typeof AppsRoute
-  '/brainstorm': typeof BrainstormRoute
+  '/automation': typeof AutomationRoute
   '/chatbots': typeof ChatbotsRoute
   '/contact': typeof ContactRoute
-  '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
-  '/register': typeof RegisterRoute
-  '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
-  '/start': typeof StartRoute
   '/terms': typeof TermsRoute
-  '/websites': typeof WebsitesRoute
-  '/work': typeof WorkRoute
-  '/admin/content': typeof AdminContentRoute
-  '/admin/leads': typeof AdminLeadsRoute
-  '/admin/orders': typeof AdminOrdersRoute
-  '/admin/posts': typeof AdminPostsRoute
-  '/admin/projects': typeof AdminProjectsRoute
-  '/admin/services': typeof AdminServicesRoute
-  '/admin/settings': typeof AdminSettingsRoute
-  '/admin_/login': typeof AdminLoginRoute
-  '/app/account': typeof AppAccountRoute
-  '/app/services': typeof AppServicesRoute
-  '/app/subscriptions': typeof AppSubscriptionsRoute
-  '/app/zel': typeof AppZelRoute
-  '/blog/$slug': typeof BlogSlugRoute
-  '/admin/': typeof AdminIndexRoute
-  '/app/': typeof AppIndexRoute
-  '/blog/': typeof BlogIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
-    | '/admin'
     | '/ai-receptionist'
-    | '/app'
-    | '/apps'
-    | '/brainstorm'
+    | '/automation'
     | '/chatbots'
     | '/contact'
-    | '/login'
     | '/privacy'
-    | '/register'
-    | '/reset-password'
     | '/services'
-    | '/start'
     | '/terms'
-    | '/websites'
-    | '/work'
-    | '/admin/content'
-    | '/admin/leads'
-    | '/admin/orders'
-    | '/admin/posts'
-    | '/admin/projects'
-    | '/admin/services'
-    | '/admin/settings'
-    | '/admin/login'
-    | '/app/account'
-    | '/app/services'
-    | '/app/subscriptions'
-    | '/app/zel'
-    | '/blog/$slug'
-    | '/admin/'
-    | '/app/'
-    | '/blog/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/ai-receptionist'
-    | '/apps'
-    | '/brainstorm'
+    | '/automation'
     | '/chatbots'
     | '/contact'
-    | '/login'
     | '/privacy'
-    | '/register'
-    | '/reset-password'
     | '/services'
-    | '/start'
     | '/terms'
-    | '/websites'
-    | '/work'
-    | '/admin/content'
-    | '/admin/leads'
-    | '/admin/orders'
-    | '/admin/posts'
-    | '/admin/projects'
-    | '/admin/services'
-    | '/admin/settings'
-    | '/admin/login'
-    | '/app/account'
-    | '/app/services'
-    | '/app/subscriptions'
-    | '/app/zel'
-    | '/blog/$slug'
-    | '/admin'
-    | '/app'
-    | '/blog'
   id:
     | '__root__'
     | '/'
     | '/about'
-    | '/admin'
     | '/ai-receptionist'
-    | '/app'
-    | '/apps'
-    | '/brainstorm'
+    | '/automation'
     | '/chatbots'
     | '/contact'
-    | '/login'
     | '/privacy'
-    | '/register'
-    | '/reset-password'
     | '/services'
-    | '/start'
     | '/terms'
-    | '/websites'
-    | '/work'
-    | '/admin/content'
-    | '/admin/leads'
-    | '/admin/orders'
-    | '/admin/posts'
-    | '/admin/projects'
-    | '/admin/services'
-    | '/admin/settings'
-    | '/admin_/login'
-    | '/app/account'
-    | '/app/services'
-    | '/app/subscriptions'
-    | '/app/zel'
-    | '/blog/$slug'
-    | '/admin/'
-    | '/app/'
-    | '/blog/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  AdminRoute: typeof AdminRouteWithChildren
   AiReceptionistRoute: typeof AiReceptionistRoute
-  AppRoute: typeof AppRouteWithChildren
-  AppsRoute: typeof AppsRoute
-  BrainstormRoute: typeof BrainstormRoute
+  AutomationRoute: typeof AutomationRoute
   ChatbotsRoute: typeof ChatbotsRoute
   ContactRoute: typeof ContactRoute
-  LoginRoute: typeof LoginRoute
   PrivacyRoute: typeof PrivacyRoute
-  RegisterRoute: typeof RegisterRoute
-  ResetPasswordRoute: typeof ResetPasswordRoute
   ServicesRoute: typeof ServicesRoute
-  StartRoute: typeof StartRoute
   TermsRoute: typeof TermsRoute
-  WebsitesRoute: typeof WebsitesRoute
-  WorkRoute: typeof WorkRoute
-  AdminLoginRoute: typeof AdminLoginRoute
-  BlogSlugRoute: typeof BlogSlugRoute
-  BlogIndexRoute: typeof BlogIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -471,13 +163,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/ai-receptionist': {
       id: '/ai-receptionist'
       path: '/ai-receptionist'
@@ -485,25 +170,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AiReceptionistRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/app': {
-      id: '/app'
-      path: '/app'
-      fullPath: '/app'
-      preLoaderRoute: typeof AppRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/apps': {
-      id: '/apps'
-      path: '/apps'
-      fullPath: '/apps'
-      preLoaderRoute: typeof AppsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/brainstorm': {
-      id: '/brainstorm'
-      path: '/brainstorm'
-      fullPath: '/brainstorm'
-      preLoaderRoute: typeof BrainstormRouteImport
+    '/automation': {
+      id: '/automation'
+      path: '/automation'
+      fullPath: '/automation'
+      preLoaderRoute: typeof AutomationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/chatbots': {
@@ -520,32 +191,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/register': {
-      id: '/register'
-      path: '/register'
-      fullPath: '/register'
-      preLoaderRoute: typeof RegisterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services': {
@@ -555,13 +205,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/start': {
-      id: '/start'
-      path: '/start'
-      fullPath: '/start'
-      preLoaderRoute: typeof StartRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -569,199 +212,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/websites': {
-      id: '/websites'
-      path: '/websites'
-      fullPath: '/websites'
-      preLoaderRoute: typeof WebsitesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work': {
-      id: '/work'
-      path: '/work'
-      fullPath: '/work'
-      preLoaderRoute: typeof WorkRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/': {
-      id: '/admin/'
-      path: '/'
-      fullPath: '/admin/'
-      preLoaderRoute: typeof AdminIndexRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/content': {
-      id: '/admin/content'
-      path: '/content'
-      fullPath: '/admin/content'
-      preLoaderRoute: typeof AdminContentRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/leads': {
-      id: '/admin/leads'
-      path: '/leads'
-      fullPath: '/admin/leads'
-      preLoaderRoute: typeof AdminLeadsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/orders': {
-      id: '/admin/orders'
-      path: '/orders'
-      fullPath: '/admin/orders'
-      preLoaderRoute: typeof AdminOrdersRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/posts': {
-      id: '/admin/posts'
-      path: '/posts'
-      fullPath: '/admin/posts'
-      preLoaderRoute: typeof AdminPostsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/projects': {
-      id: '/admin/projects'
-      path: '/projects'
-      fullPath: '/admin/projects'
-      preLoaderRoute: typeof AdminProjectsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/services': {
-      id: '/admin/services'
-      path: '/services'
-      fullPath: '/admin/services'
-      preLoaderRoute: typeof AdminServicesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/settings': {
-      id: '/admin/settings'
-      path: '/settings'
-      fullPath: '/admin/settings'
-      preLoaderRoute: typeof AdminSettingsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin_/login': {
-      id: '/admin_/login'
-      path: '/admin/login'
-      fullPath: '/admin/login'
-      preLoaderRoute: typeof AdminLoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/app/': {
-      id: '/app/'
-      path: '/'
-      fullPath: '/app/'
-      preLoaderRoute: typeof AppIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/account': {
-      id: '/app/account'
-      path: '/account'
-      fullPath: '/app/account'
-      preLoaderRoute: typeof AppAccountRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/services': {
-      id: '/app/services'
-      path: '/services'
-      fullPath: '/app/services'
-      preLoaderRoute: typeof AppServicesRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/subscriptions': {
-      id: '/app/subscriptions'
-      path: '/subscriptions'
-      fullPath: '/app/subscriptions'
-      preLoaderRoute: typeof AppSubscriptionsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/zel': {
-      id: '/app/zel'
-      path: '/zel'
-      fullPath: '/app/zel'
-      preLoaderRoute: typeof AppZelRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/blog/': {
-      id: '/blog/'
-      path: '/blog'
-      fullPath: '/blog/'
-      preLoaderRoute: typeof BlogIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/$slug': {
-      id: '/blog/$slug'
-      path: '/blog/$slug'
-      fullPath: '/blog/$slug'
-      preLoaderRoute: typeof BlogSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
-
-interface AdminRouteChildren {
-  AdminContentRoute: typeof AdminContentRoute
-  AdminLeadsRoute: typeof AdminLeadsRoute
-  AdminOrdersRoute: typeof AdminOrdersRoute
-  AdminPostsRoute: typeof AdminPostsRoute
-  AdminProjectsRoute: typeof AdminProjectsRoute
-  AdminServicesRoute: typeof AdminServicesRoute
-  AdminSettingsRoute: typeof AdminSettingsRoute
-  AdminIndexRoute: typeof AdminIndexRoute
-}
-
-const AdminRouteChildren: AdminRouteChildren = {
-  AdminContentRoute: AdminContentRoute,
-  AdminLeadsRoute: AdminLeadsRoute,
-  AdminOrdersRoute: AdminOrdersRoute,
-  AdminPostsRoute: AdminPostsRoute,
-  AdminProjectsRoute: AdminProjectsRoute,
-  AdminServicesRoute: AdminServicesRoute,
-  AdminSettingsRoute: AdminSettingsRoute,
-  AdminIndexRoute: AdminIndexRoute,
-}
-
-const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
-
-interface AppRouteChildren {
-  AppAccountRoute: typeof AppAccountRoute
-  AppServicesRoute: typeof AppServicesRoute
-  AppSubscriptionsRoute: typeof AppSubscriptionsRoute
-  AppZelRoute: typeof AppZelRoute
-  AppIndexRoute: typeof AppIndexRoute
-}
-
-const AppRouteChildren: AppRouteChildren = {
-  AppAccountRoute: AppAccountRoute,
-  AppServicesRoute: AppServicesRoute,
-  AppSubscriptionsRoute: AppSubscriptionsRoute,
-  AppZelRoute: AppZelRoute,
-  AppIndexRoute: AppIndexRoute,
-}
-
-const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  AdminRoute: AdminRouteWithChildren,
   AiReceptionistRoute: AiReceptionistRoute,
-  AppRoute: AppRouteWithChildren,
-  AppsRoute: AppsRoute,
-  BrainstormRoute: BrainstormRoute,
+  AutomationRoute: AutomationRoute,
   ChatbotsRoute: ChatbotsRoute,
   ContactRoute: ContactRoute,
-  LoginRoute: LoginRoute,
   PrivacyRoute: PrivacyRoute,
-  RegisterRoute: RegisterRoute,
-  ResetPasswordRoute: ResetPasswordRoute,
   ServicesRoute: ServicesRoute,
-  StartRoute: StartRoute,
   TermsRoute: TermsRoute,
-  WebsitesRoute: WebsitesRoute,
-  WorkRoute: WorkRoute,
-  AdminLoginRoute: AdminLoginRoute,
-  BlogSlugRoute: BlogSlugRoute,
-  BlogIndexRoute: BlogIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
